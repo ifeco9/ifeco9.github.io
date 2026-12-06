@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CV — Okitor Ifeanyichukwu O'Brian</title>
+  <link rel="icon" type="image/jpeg" href="assets/okitor-portrait.jpg">
+  <style>
+    @page {
+      size: A4;
+      margin: 12mm 14mm;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, Arial, sans-serif;
+      color: #111827;
+      background: #eef2f3;
+      line-height: 1.42;
+      font-size: 10.2pt;
+    }
+
+    .toolbar {
+      max-width: 210mm;
+      margin: 16px auto 0;
+      padding: 10px 14px;
+      background: #0f4c4c;
+      color: #fff;
+      border-radius: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      font-size: 13px;
+    }
+
+    .toolbar-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .toolbar a,
+    .toolbar button {
+      background: #fff;
+      color: #0f4c4c;
+      border: none;
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-weight: 600;
+      font-size: 12.5px;
+      cursor: pointer;
+      text-decoration: none;
+      font-family: inherit;
+    }
+
+    .page {
+      width: 210mm;
+      min-height: 297mm;
+      margin: 14px auto 28px;
+      background: #ffffff;
+      padding: 13mm 15mm;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+    }
+
+    header {
+      border-bottom: 2px solid #0f4c4c;
+      padding-bottom: 8px;
+      margin-bottom: 12px;
+    }
+
+    h1 {
+      margin: 0 0 3px;
+      font-size: 20pt;
+      letter-spacing: -0.02em;
+      color: #0f1f22;
+    }
+
+    .subtitle {
+      font-size: 10.5pt;
+      font-weight: 600;
+      color: #0f4c4c;
+      margin-bottom: 5px;
+    }
+
+    .contact-line {
+      font-size: 9.2pt;
+      color: #374151;
+    }
+
+    .contact-line a {
+      color: #0f4c4c;
+      text-decoration: none;
+    }
+
+    section {
+      margin-bottom: 11px;
+    }
+
+    h2 {
+      margin: 0 0 6px;
+      font-size: 10.5pt;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #0f4c4c;
+      border-bottom: 1px solid #d1d5db;
+      padding-bottom: 2px;
+    }
+
+    p {
+      margin: 0 0 6px;
+    }
+
+    .item-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 10px;
+      margin-bottom: 3px;
+    }
+
+    .item-title {
+      font-weight: 700;
+      font-size: 10.2pt;
+      color: #111827;
+    }
+
+    .item-meta {
+      font-size: 9.2pt;
+      color: #4b5563;
+      white-space: nowrap;
+    }
+
+    .item-sub {
+      font-size: 9.3pt;
+      color: #374151;
+      margin-bottom: 4px;
+    }
+
+    .item-sub a {
+      color: #0f4c4c;
+      text-decoration: none;
+    }
+
+    ul {
+      margin: 0 0 8px;
+      padding-left: 16px;
+    }
+
+    li {
+      margin-bottom: 3.5px;
+    }
+
+    .skills-list li {
+      margin-bottom: 3px;
+    }
+
+    @media print {
+      body {
+        background: #fff;
+      }
+
+      .toolbar {
+        display: none;
+      }
+
+      .page {
+        width: auto;
+        min-height: auto;
+        margin: 0;
+        padding: 0;
+        box-shadow: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="toolbar">
+    <span>One-Page ATS CV · Okitor Ifeanyichukwu O'Brian</span>
+    <div class="toolbar-actions">
+      <a href="index.html">← Back to Portfolio</a>
+      <button type="button" onclick="window.print()">Print / Save as PDF</button>
+    </div>
+  </div>
+
+  <main class="page">
+    <header>
+      <h1>Okitor Ifeanyichukwu O'Brian</h1>
+      <div class="subtitle">Data &amp; Business Analyst | Pharmacy (D.Pharm) Student</div>
+      <div class="contact-line">
+        Abuja, Nigeria · 09137689333 ·
+        <a href="mailto:brobryann@gmail.com">brobryann@gmail.com</a> ·
+        <a href="https://www.linkedin.com/in/ifeanyichukwu-okitor-16a3a3372">linkedin.com/in/ifeanyichukwu-okitor-16a3a3372</a> ·
+        <a href="https://github.com/Ifeco3390">github.com/Ifeco3390</a>
+      </div>
+    </header>
+
+    <section>
+      <h2>Professional Summary</h2>
+      <p>
+        Detail-oriented Pharmacy (D.Pharm) student at the University of Nigeria, Nsukka (UNN) with practical experience analysing operational and experimental datasets using <strong>Excel, Power BI, SQL, and Python (pandas)</strong>. Proven ability to merge multi-table records, quantify revenue and inventory losses, build demand forecasts, and present findings clearly to technical and executive audiences. Seeking an entry-level Business, Finance, or Data Analyst role or project-based engagement.
+      </p>
+    </section>
+
+    <section>
+      <h2>Technical &amp; Analytical Skills</h2>
+      <ul class="skills-list">
+        <li><strong>Data Analysis &amp; Visualisation:</strong> Microsoft Excel (formulas, pivot tables, charts, data cleaning &amp; summarising), Power BI (dashboards and management reports)</li>
+        <li><strong>Programming &amp; Databases:</strong> Python (pandas basics, dataset merging, linear regression forecasting), SQL (querying and filtering structured data)</li>
+        <li><strong>Research &amp; Communication:</strong> Experimental data recording and validation, root-cause loss analysis, technical documentation, executive report writing, and panel presentations</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Analytics &amp; Research Projects</h2>
+
+      <div class="item-head">
+        <span class="item-title">Pharmaceutical Supply Chain &amp; Inventory Analytics (Simulated Dataset)</span>
+        <span class="item-meta">Python · pandas · Forecasting</span>
+      </div>
+      <div class="item-sub">
+        Portfolio Project · <a href="https://github.com/Ifeco3390/pharma-supply-chain-analytics">github.com/Ifeco3390/pharma-supply-chain-analytics</a>
+      </div>
+      <ul>
+        <li>Merged order, product, warehouse, and write-off datasets covering <strong>205,478 orders</strong> (<strong>$95.4M revenue</strong>, <strong>2.26M units shipped</strong> across <strong>8 warehouses</strong>) to evaluate revenue, fulfilment rates, and inventory losses.</li>
+        <li>Identified <strong>$942,764</strong> in total write-off losses, isolating <strong>$758,573 (80%)</strong> as expiry-related—led by vaccines (<strong>$666,933</strong>)—and <strong>$102K</strong> linked to cold-chain temperature excursions.</li>
+        <li>Built a <strong>linear regression forecast</strong> of monthly revenue for <strong>Q1 2026</strong> and calculated daily-demand-based <strong>safety stock levels</strong> for three vaccine products.</li>
+        <li>Linked <strong>Q3 and Q4 sales peaks</strong> to seasonal flu vaccine demand; recommended cold-chain temperature monitoring, shorter batch-life alerts, and revised supplier order quantities in an executive report and slide deck.</li>
+      </ul>
+
+      <div class="item-head">
+        <span class="item-title">Pharmacological Evaluation of a Plant Extract (Final Year Research Project)</span>
+        <span class="item-meta">Experimental Data · UNN</span>
+      </div>
+      <div class="item-sub">Primary Quantitative Research &amp; Statistical Reporting</div>
+      <ul>
+        <li>Executed three pharmacological test models—<strong>acute toxicity (LD50)</strong>, <strong>magnesium sulphate-induced diarrhoea</strong>, and <strong>normal defecation</strong>—to assess extract safety and biological activity.</li>
+        <li>Recorded, cleaned, and analysed raw experimental data across all three models, translating findings into structured comparison tables and charts.</li>
+        <li>Presented and defended data methodology, analytical results, and conclusions before a supervisor and academic review panel.</li>
+      </ul>
+    </section>
+
+    <section style="margin-bottom: 0;">
+      <h2>Education</h2>
+      <div class="item-head">
+        <span class="item-title">Doctor of Pharmacy (D.Pharm) — University of Nigeria, Nsukka (UNN)</span>
+        <span class="item-meta">Expected Graduation: 2027</span>
+      </div>
+      <div class="item-sub">Training in quantitative experimental methods, scientific documentation, and pharmaceutical operations.</div>
+    </section>
+  </main>
+</body>
+</html>

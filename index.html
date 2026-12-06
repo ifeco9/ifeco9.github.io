@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Okitor Ifeanyichukwu O'Brian — Data &amp; Business Analyst</title>
+  <meta name="description" content="Portfolio of Okitor Ifeanyichukwu O'Brian — Pharmacy (D.Pharm) student and Data & Business Analyst using Excel, Power BI, SQL, and Python.">
+  <link rel="icon" type="image/jpeg" href="assets/okitor-portrait.jpg">
+  <link rel="apple-touch-icon" href="assets/okitor-portrait.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="#top" class="brand">
+        <div class="brand-avatar">
+          <img src="assets/okitor-portrait.jpg" alt="Okitor Ifeanyichukwu O'Brian">
+        </div>
+        <div class="brand-text">
+          Okitor Ifeanyichukwu O'Brian
+          <span>Data &amp; Business Analyst · Abuja</span>
+        </div>
+      </a>
+
+      <nav class="nav-links" id="navLinks" aria-label="Primary navigation">
+        <a href="#work">Case Studies</a>
+        <a href="#approach">Approach</a>
+        <a href="#credentials">Skills &amp; Education</a>
+        <a href="cv.html">CV</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a class="btn btn-secondary btn-sm" href="Okitor_Ifeanyichukwu_OBrian_CV.pdf" download>Download CV</a>
+        <button class="menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="navLinks">Menu</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="kicker">Data &amp; Business Analyst · D.Pharm (UNN, 2027)</div>
+          <h1>I turn raw data into clear answers teams can act on.</h1>
+          <p class="hero-lead">
+            I'm <strong>Okitor Ifeanyichukwu O'Brian</strong>, a Pharmacy student at the University of Nigeria, Nsukka based in Abuja. Using <strong>Excel, Power BI, SQL, and Python</strong>, I merge raw datasets, trace where value is lost, forecast demand, and present findings clearly to decision-makers.
+          </p>
+          <div class="hero-cta">
+            <a class="btn btn-primary" href="#work">Selected Case Studies</a>
+            <a class="btn btn-secondary" href="cv.html">View One-Page CV</a>
+            <a class="btn btn-secondary" href="#contact">Get in Touch</a>
+          </div>
+          <div class="hero-metrics">
+            <div>
+              <strong>205,478</strong>
+              <span>Orders merged across 8 warehouses</span>
+            </div>
+            <div>
+              <strong>$95.4M</strong>
+              <span>Revenue tracked (2.26M units)</span>
+            </div>
+            <div>
+              <strong>$942,764</strong>
+              <span>Write-off losses traced to root drivers</span>
+            </div>
+          </div>
+        </div>
+
+        <aside class="hero-portrait" aria-label="Portrait of Okitor Ifeanyichukwu O'Brian">
+          <div class="portrait-frame">
+            <img src="assets/okitor-portrait.jpg" alt="Portrait of Okitor Ifeanyichukwu O'Brian">
+          </div>
+          <div class="portrait-caption">
+            <strong>Abuja, Nigeria</strong>
+            <span>Entry-level Analyst &amp; Project Gigs</span>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Key Findings Summary -->
+    <section class="section section-surface">
+      <div class="container numbers-grid">
+        <div>
+          <div class="kicker">Key Finding · Supply Chain Study</div>
+          <h2 class="section-title">80% of inventory write-offs came from expiry—led by vaccines.</h2>
+          <p style="color: var(--ink-muted); margin: 0;">
+            Merging order, product, warehouse, and write-off records across a simulated pharmaceutical supply chain showed where losses were concentrated and which seasonal peaks drove Q1 2026 inventory planning.
+          </p>
+        </div>
+
+        <div class="numbers-list" aria-label="Supply chain loss summary">
+          <div class="number-row">
+            <span>Total Revenue Analysed (205,478 orders)</span>
+            <strong>$95.4M</strong>
+          </div>
+          <div class="number-row">
+            <span>Total Write-Off Losses</span>
+            <strong>$942,764</strong>
+          </div>
+          <div class="number-row alert">
+            <span>Expiry-Related Write-Offs (80% of losses)</span>
+            <strong>$758,573</strong>
+          </div>
+          <div class="number-row">
+            <span>Vaccine Expiry Losses Alone</span>
+            <strong>$666,933</strong>
+          </div>
+          <div class="number-row">
+            <span>Cold-Chain Temperature Excursions</span>
+            <strong>$102,000</strong>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Selected Case Studies -->
+    <section class="section" id="work">
+      <div class="container">
+        <div class="kicker">Selected Work</div>
+        <h2 class="section-title">Case studies &amp; quantitative research</h2>
+        <p class="section-lead">Each project separates raw data context from analytical method, observed outputs, and practical recommendations.</p>
+
+        <!-- Case 1 -->
+        <article class="case-item">
+          <div class="case-header">
+            <div>
+              <div class="case-type">Portfolio Project · Simulated Dataset · Python &amp; pandas</div>
+              <h3>Pharmaceutical Supply Chain &amp; Inventory Analytics</h3>
+            </div>
+            <a class="btn btn-secondary btn-sm" href="https://github.com/Ifeco3390/pharma-supply-chain-analytics" target="_blank" rel="noopener noreferrer">GitHub Repository ↗</a>
+          </div>
+
+          <div class="case-body">
+            <div>
+              <div class="case-summary-block">
+                <h4>Business Question</h4>
+                <p>What is driving nearly $1M in inventory write-offs across 8 warehouses, and how should seasonal vaccine demand inform Q1 2026 revenue and safety-stock planning?</p>
+              </div>
+              <div class="case-summary-block">
+                <h4>Method</h4>
+                <p>Merged order, product, warehouse, and write-off tables covering 205,478 orders ($95.4M revenue, 2.26M units shipped), decomposed loss categories, built a linear regression forecast for Q1 2026, and calculated daily-demand safety stock for three vaccine products.</p>
+              </div>
+              <div class="case-summary-block">
+                <h4>Findings &amp; Recommendations</h4>
+              </div>
+              <ul class="case-bullets">
+                <li><strong>$758,573 (80%)</strong> of <strong>$942,764</strong> in write-offs were expiry-related, with vaccines alone accounting for <strong>$666,933</strong>.</li>
+                <li><strong>$102K</strong> in losses came directly from <strong>cold-chain temperature excursions</strong>.</li>
+                <li>Linked <strong>Q3 and Q4 revenue peaks</strong> to seasonal flu vaccine demand and delivered cold-chain monitoring, shorter batch-life alerts, and revised supplier order quantities in an executive report and slide deck.</li>
+              </ul>
+            </div>
+
+            <div class="figure-stack">
+              <figure class="figure-card" style="margin: 0;">
+                <button class="figure-btn" type="button" data-lightbox-src="assets/cost-leakage-loss-drivers.png" data-lightbox-title="Cost Leakage Analysis: Loss Drivers" data-lightbox-desc="Write-off loss value ($) across Expired / short-dated, Temperature excursion, Damaged in warehouse, and Recall.">
+                  <img src="assets/cost-leakage-loss-drivers.png" alt="Cost Leakage Analysis: Loss Drivers chart">
+                </button>
+                <figcaption class="figure-caption">
+                  <span>Fig 1. Cost Leakage Analysis: Loss Drivers</span>
+                  <span>Click to enlarge</span>
+                </figcaption>
+              </figure>
+
+              <figure class="figure-card" style="margin: 0;">
+                <button class="figure-btn" type="button" data-lightbox-src="assets/sales-trend-q1-2026-forecast.png" data-lightbox-title="Commercial Sales Trend with Q1 2026 Predictive Forecast" data-lightbox-desc="Historical monthly revenue (2024-01 to 2025-12) showing Q3/Q4 seasonal peaks and the Q1 2026 linear regression forecast.">
+                  <img src="assets/sales-trend-q1-2026-forecast.png" alt="Commercial Sales Trend with Q1 2026 Predictive Forecast chart">
+                </button>
+                <figcaption class="figure-caption">
+                  <span>Fig 2. Commercial Sales Trend &amp; Q1 2026 Forecast</span>
+                  <span>Click to enlarge</span>
+                </figcaption>
+              </figure>
+            </div>
+          </div>
+        </article>
+
+        <!-- Case 2 -->
+        <article class="case-item">
+          <div class="case-header">
+            <div>
+              <div class="case-type">Final Year Research · Primary Experimental Data · UNN</div>
+              <h3>Pharmacological Evaluation of a Plant Extract</h3>
+            </div>
+          </div>
+
+          <div class="case-body">
+            <div>
+              <div class="case-summary-block">
+                <h4>Research Question</h4>
+                <p>Evaluate the acute safety threshold and biological activity of a plant extract across controlled experimental models.</p>
+              </div>
+              <div class="case-summary-block">
+                <h4>Execution &amp; Data Handling</h4>
+                <p>Conducted three pharmacological test models—<strong>acute toxicity (LD50)</strong>, <strong>magnesium sulphate-induced diarrhoea</strong>, and <strong>normal defecation</strong>—and maintained clean experimental records across every trial.</p>
+              </div>
+            </div>
+
+            <div>
+              <div class="case-summary-block">
+                <h4>Outputs &amp; Defense</h4>
+              </div>
+              <ul class="case-bullets">
+                <li>Recorded, cleaned, and analysed experimental measurements across all three models to verify data integrity before summarising.</li>
+                <li>Presented quantitative comparisons in structured tables and charts.</li>
+                <li>Presented and defended methodology, data analysis, and conclusions before a supervisor and academic review panel.</li>
+              </ul>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Analytical Approach + Code -->
+    <section class="section section-surface" id="approach">
+      <div class="container">
+        <div class="kicker">How I Work</div>
+        <h2 class="section-title">From raw records to plain-language recommendations</h2>
+        <p class="section-lead">Consistent data hygiene and validation before modelling keeps every number defensible.</p>
+
+        <div class="approach-grid">
+          <ol class="step-list">
+            <li>
+              <span class="step-index">01</span>
+              <div>
+                <strong>Define &amp; Inspect</strong>
+                <span>Clarify the decision required and audit raw files (orders, warehouse logs, or experimental records) without altering originals.</span>
+              </div>
+            </li>
+            <li>
+              <span class="step-index">02</span>
+              <div>
+                <strong>Clean &amp; Standardise</strong>
+                <span>Check missing values, units, date formats, and duplicates across tables before aggregating.</span>
+              </div>
+            </li>
+            <li>
+              <span class="step-index">03</span>
+              <div>
+                <strong>Merge &amp; Validate</strong>
+                <span>Join relational tables in Python (`pandas`) or SQL and reconcile revenue, unit counts, and loss totals.</span>
+              </div>
+            </li>
+            <li>
+              <span class="step-index">04</span>
+              <div>
+                <strong>Diagnose &amp; Model</strong>
+                <span>Segment root drivers (e.g. expiry vs. cold-chain losses) and build demand forecasts or safety-stock thresholds.</span>
+              </div>
+            </li>
+            <li>
+              <span class="step-index">05</span>
+              <div>
+                <strong>Visualise &amp; Recommend</strong>
+                <span>Present clear charts in Power BI, Excel, or executive decks with concrete operational actions.</span>
+              </div>
+            </li>
+          </ol>
+
+          <div class="code-panel">
+            <div class="code-tabs" role="tablist" aria-label="Representative workflow snippets">
+              <button class="tab-btn active" type="button" data-code="python">Python (pandas)</button>
+              <button class="tab-btn" type="button" data-code="sql">SQL</button>
+              <button class="tab-btn" type="button" data-code="excel">Excel</button>
+            </div>
+            <pre class="code-block" id="codeDisplay"></pre>
+            <div class="code-foot">Representative workflow snippets illustrating the documented analytical steps.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills & Education -->
+    <section class="section" id="credentials">
+      <div class="container">
+        <div class="kicker">Capabilities &amp; Background</div>
+        <h2 class="section-title">Skills, tools &amp; education</h2>
+        <p class="section-lead">Core analytical stack and academic foundation.</p>
+
+        <div class="credentials-grid">
+          <div class="cred-col">
+            <h3>Analysis &amp; BI</h3>
+            <ul>
+              <li><strong>Microsoft Excel:</strong> Formulas, pivot tables, charts, data cleaning and summarising</li>
+              <li><strong>Power BI:</strong> Interactive dashboards and management reports</li>
+              <li><strong>Reporting:</strong> Executive summaries, slide decks, and academic defense</li>
+            </ul>
+          </div>
+
+          <div class="cred-col">
+            <h3>Code &amp; Databases</h3>
+            <ul>
+              <li><strong>Python:</strong> pandas basics, multi-table merges, linear regression forecasting</li>
+              <li><strong>SQL:</strong> Querying, joining, and filtering structured datasets</li>
+              <li><strong>Rigour:</strong> Experimental data documentation, root-cause loss analysis, attention to detail</li>
+            </ul>
+          </div>
+
+          <div class="cred-col">
+            <h3>Education</h3>
+            <ul>
+              <li><strong>Doctor of Pharmacy (D.Pharm)</strong></li>
+              <li>University of Nigeria, Nsukka (UNN)</li>
+              <li>Expected Graduation: <strong>2027</strong></li>
+              <li>Final Year Research: Pharmacological Evaluation of a Plant Extract</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section class="section section-surface" id="contact">
+      <div class="container contact-grid">
+        <div>
+          <div class="kicker">Contact</div>
+          <h2 class="section-title">Let's work together</h2>
+          <p style="color: var(--ink-muted); margin: 0;">
+            Open to entry-level Business, Finance, or Data Analyst roles and project-based engagements. Based in Abuja, Nigeria.
+          </p>
+
+          <div class="contact-rows">
+            <div class="contact-row">
+              <div>
+                <span>Email</span>
+                <strong>brobryann@gmail.com</strong>
+              </div>
+              <button class="btn btn-secondary btn-sm copy-btn" type="button" data-copy="brobryann@gmail.com">Copy</button>
+            </div>
+            <div class="contact-row">
+              <div>
+                <span>Phone</span>
+                <strong>09137689333</strong>
+              </div>
+              <button class="btn btn-secondary btn-sm copy-btn" type="button" data-copy="09137689333">Copy</button>
+            </div>
+            <div class="contact-row">
+              <div>
+                <span>LinkedIn</span>
+                <strong>linkedin.com/in/ifeanyichukwu-okitor-16a3a3372</strong>
+              </div>
+              <a class="btn btn-secondary btn-sm" href="https://www.linkedin.com/in/ifeanyichukwu-okitor-16a3a3372" target="_blank" rel="noopener noreferrer">Open ↗</a>
+            </div>
+            <div class="contact-row">
+              <div>
+                <span>GitHub</span>
+                <strong>github.com/Ifeco3390</strong>
+              </div>
+              <a class="btn btn-secondary btn-sm" href="https://github.com/Ifeco3390" target="_blank" rel="noopener noreferrer">Open ↗</a>
+            </div>
+            <div class="contact-row">
+              <div>
+                <span>Resume</span>
+                <strong>One-Page ATS CV (PDF)</strong>
+              </div>
+              <a class="btn btn-secondary btn-sm" href="Okitor_Ifeanyichukwu_OBrian_CV.pdf" download>Download</a>
+            </div>
+          </div>
+        </div>
+
+        <form class="contact-form" id="contactForm">
+          <h3 style="margin: 0; font-family: var(--font-serif); font-weight: 500; font-size: 1.4rem;">Send a message</h3>
+          <div class="field">
+            <label for="senderName">Your Name</label>
+            <input id="senderName" name="name" type="text" placeholder="Hiring Manager / Recruiter" required>
+          </div>
+          <div class="field">
+            <label for="senderEmail">Your Email</label>
+            <input id="senderEmail" name="email" type="email" placeholder="you@company.com" required>
+          </div>
+          <div class="field">
+            <label for="senderMessage">Message</label>
+            <textarea id="senderMessage" name="message" rows="4" placeholder="Role details, project scope, or dataset question..." required></textarea>
+          </div>
+          <button class="btn btn-primary" type="submit">Compose Email</button>
+          <div class="form-status" id="formStatus" role="status"></div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>© 2026 Okitor Ifeanyichukwu O'Brian</div>
+      <div>Abuja, Nigeria · <a href="cv.html" style="text-decoration: underline;">Printable CV</a></div>
+    </div>
+  </footer>
+
+  <!-- Lightbox Modal -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lightboxTitle">
+    <div class="lightbox-inner">
+      <div class="lightbox-top">
+        <strong id="lightboxTitle"></strong>
+        <button class="btn btn-secondary btn-sm" id="lightboxClose" type="button">Close</button>
+      </div>
+      <img id="lightboxImg" src="" alt="">
+      <p class="lightbox-desc" id="lightboxDesc"></p>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

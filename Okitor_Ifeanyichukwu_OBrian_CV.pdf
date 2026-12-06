@@ -1,0 +1,147 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 4 0 R /F2 5 0 R >> >> /Contents 6 0 R >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+6 0 obj
+<< /Length 6731 >>
+stream
+0.067 0.094 0.153 rg
+BT /F2 19.5 Tf 1 0 0 1 44.00 799.89 Tm (Okitor Ifeanyichukwu O'Brian) Tj ET
+0.059 0.298 0.298 rg
+BT /F2 10.5 Tf 1 0 0 1 44.00 783.89 Tm (Data & Business Analyst | Pharmacy \(D.Pharm\) Student) Tj ET
+0.216 0.255 0.318 rg
+BT /F1 8.6 Tf 1 0 0 1 44.00 770.39 Tm (Abuja, Nigeria | 09137689333 | brobryann@gmail.com | linkedin.com/in/ifeanyichukwu-okitor-16a3a3372 | github.com/Ifeco3390) Tj ET
+1.60 w 0.059 0.298 0.298 RG
+44.00 762.39 m 551.28 762.39 l S
+0.059 0.298 0.298 rg
+BT /F2 10.2 Tf 1 0 0 1 44.00 744.39 Tm (PROFESSIONAL SUMMARY) Tj ET
+0.80 w 0.820 0.835 0.859 RG
+44.00 740.39 m 551.28 740.39 l S
+0.216 0.255 0.318 rg
+BT /F1 9.8 Tf 1 0 0 1 44.00 726.39 Tm (Detail-oriented Pharmacy \(D.Pharm\) student at the University of Nigeria, Nsukka \(UNN\) with practical experience) Tj ET
+0.216 0.255 0.318 rg
+BT /F1 9.8 Tf 1 0 0 1 44.00 712.89 Tm (analysing operational and experimental datasets using Excel, Power BI, SQL, and Python \(pandas\). Proven ability) Tj ET
+0.216 0.255 0.318 rg
+BT /F1 9.8 Tf 1 0 0 1 44.00 699.39 Tm (to merge multi-table records, quantify revenue and inventory losses, build demand forecasts, and present) Tj ET
+0.216 0.255 0.318 rg
+BT /F1 9.8 Tf 1 0 0 1 44.00 685.89 Tm (findings clearly to technical and executive audiences. Seeking an entry-level Business, Finance, or Data Analyst) Tj ET
+0.216 0.255 0.318 rg
+BT /F1 9.8 Tf 1 0 0 1 44.00 672.39 Tm (role or project-based engagement.) Tj ET
+0.059 0.298 0.298 rg
+BT /F2 10.2 Tf 1 0 0 1 44.00 648.89 Tm (TECHNICAL & ANALYTICAL SKILLS) Tj ET
+0.80 w 0.820 0.835 0.859 RG
+44.00 644.89 m 551.28 644.89 l S
+0.059 0.298 0.298 rg
+BT /F2 9.6 Tf 1 0 0 1 52.00 630.89 Tm (-) Tj ET
+0.216 0.255 0.318 rg
+BT /F1 9.6 Tf 1 0 0 1 62.00 630.89 Tm (Data Analysis & Visualisation: Microsoft Excel \(formulas, pivot tables, charts, data cleaning & summarising\),) Tj ET
+0.216 0.255 0.318 rg
+BT /F1 9.6 Tf 1 0 0 1 62.00 617.89 Tm (Power BI \(dashboards and management reports\)) Tj ET
+0.059 0.298 0.298 rg
+BT /F2 9.6 Tf 1 0 0 1 52.00 603.39 Tm (-) Tj ET
+0.216 0.255 0.318 rg
+BT /F1 9.6 Tf 1 0 0 1 62.00 603.39 Tm (Programming & Databases: Python \(pandas basics, dataset merging, linear regression forecasting\), SQL) Tj ET
+0.216 0.255 0.318 rg
+BT /F1 9.6 Tf 1 0 0 1 62.00 590.39 Tm (\(querying and filtering structured data\)) Tj ET
+0.059 0.298 0.298 rg
+BT /F2 9.6 Tf 1 0 0 1 52.00 575.89 Tm (-) Tj ET
+0.216 0.255 0.318 rg
+BT /F1 9.6 Tf 1 0 0 1 62.00 575.89 Tm (Research & Communication: Experimental data recording and validation, root-cause loss analysis, technical) Tj ET
+0.216 0.255 0.318 rg
+BT /F1 9.6 Tf 1 0 0 1 62.00 562.89 Tm (documentation, report writing, and panel presentations) Tj ET
+0.059 0.298 0.298 rg
+BT /F2 10.2 Tf 1 0 0 1 44.00 538.39 Tm (ANALYTICS & RESEARCH PROJECTS) Tj ET
+0.80 w 0.820 0.835 0.859 RG
+44.00 534.39 m 551.28 534.39 l S
+0.067 0.094 0.153 rg
+BT /F2 10.2 Tf 1 0 0 1 44.00 520.39 Tm (Pharmaceutical Supply Chain & Inventory Analytics \(Simulated Dataset\)) Tj ET
+0.216 0.255 0.318 rg
+BT /F1 9.0 Tf 1 0 0 1 430.68 520.39 Tm (Python | pandas | Forecasting) Tj ET
+0.059 0.298 0.298 rg
+BT /F1 9.1 Tf 1 0 0 1 44.00 507.89 Tm (Portfolio Project | github.com/Ifeco3390/pharma-supply-chain-analytics) Tj ET
+0.059 0.298 0.298 rg
+BT /F2 9.6 Tf 1 0 0 1 52.00 494.39 Tm (-) Tj ET
+0.216 0.255 0.318 rg
+BT /F1 9.6 Tf 1 0 0 1 62.00 494.39 Tm (Merged order, product, warehouse, and write-off datasets covering 205,478 orders \($95.4M revenue, 2.26M) Tj ET
+0.216 0.255 0.318 rg
+BT /F1 9.6 Tf 1 0 0 1 62.00 481.39 Tm (units shipped across 8 warehouses\) to evaluate revenue, fulfilment rates, and inventory losses.) Tj ET
+0.059 0.298 0.298 rg
+BT /F2 9.6 Tf 1 0 0 1 52.00 466.89 Tm (-) Tj ET
+0.216 0.255 0.318 rg
+BT /F1 9.6 Tf 1 0 0 1 62.00 466.89 Tm (Identified $942,764 in total write-off losses, isolating $758,573 \(80%\) as expiry-related - led by vaccines) Tj ET
+0.216 0.255 0.318 rg
+BT /F1 9.6 Tf 1 0 0 1 62.00 453.89 Tm (\($666,933\) - alongside $102K linked to cold-chain temperature excursions.) Tj ET
+0.059 0.298 0.298 rg
+BT /F2 9.6 Tf 1 0 0 1 52.00 439.39 Tm (-) Tj ET
+0.216 0.255 0.318 rg
+BT /F1 9.6 Tf 1 0 0 1 62.00 439.39 Tm (Built a linear regression forecast of monthly revenue for Q1 2026 and calculated daily-demand-based safety) Tj ET
+0.216 0.255 0.318 rg
+BT /F1 9.6 Tf 1 0 0 1 62.00 426.39 Tm (stock levels for three vaccine products.) Tj ET
+0.059 0.298 0.298 rg
+BT /F2 9.6 Tf 1 0 0 1 52.00 411.89 Tm (-) Tj ET
+0.216 0.255 0.318 rg
+BT /F1 9.6 Tf 1 0 0 1 62.00 411.89 Tm (Linked Q3 and Q4 sales peaks to seasonal flu vaccine demand; recommended cold-chain temperature monitoring,) Tj ET
+0.216 0.255 0.318 rg
+BT /F1 9.6 Tf 1 0 0 1 62.00 398.89 Tm (shorter batch-life alerts, and revised supplier order quantities in an executive report and slide deck.) Tj ET
+0.067 0.094 0.153 rg
+BT /F2 10.2 Tf 1 0 0 1 44.00 380.39 Tm (Pharmacological Evaluation of a Plant Extract \(Final Year Research Project\)) Tj ET
+0.216 0.255 0.318 rg
+BT /F1 9.0 Tf 1 0 0 1 457.68 380.39 Tm (Experimental Data | UNN) Tj ET
+0.059 0.298 0.298 rg
+BT /F1 9.1 Tf 1 0 0 1 44.00 367.89 Tm (Primary Quantitative Research & Statistical Reporting) Tj ET
+0.059 0.298 0.298 rg
+BT /F2 9.6 Tf 1 0 0 1 52.00 354.39 Tm (-) Tj ET
+0.216 0.255 0.318 rg
+BT /F1 9.6 Tf 1 0 0 1 62.00 354.39 Tm (Executed three pharmacological test models - acute toxicity \(LD50\), magnesium sulphate-induced diarrhoea, and) Tj ET
+0.216 0.255 0.318 rg
+BT /F1 9.6 Tf 1 0 0 1 62.00 341.39 Tm (normal defecation - to evaluate extract safety and biological activity.) Tj ET
+0.059 0.298 0.298 rg
+BT /F2 9.6 Tf 1 0 0 1 52.00 326.89 Tm (-) Tj ET
+0.216 0.255 0.318 rg
+BT /F1 9.6 Tf 1 0 0 1 62.00 326.89 Tm (Recorded, cleaned, and analysed raw experimental data across all three models, translating findings into) Tj ET
+0.216 0.255 0.318 rg
+BT /F1 9.6 Tf 1 0 0 1 62.00 313.89 Tm (structured comparison tables and charts.) Tj ET
+0.059 0.298 0.298 rg
+BT /F2 9.6 Tf 1 0 0 1 52.00 299.39 Tm (-) Tj ET
+0.216 0.255 0.318 rg
+BT /F1 9.6 Tf 1 0 0 1 62.00 299.39 Tm (Presented and defended data methodology, analytical results, and conclusions before a supervisor and) Tj ET
+0.216 0.255 0.318 rg
+BT /F1 9.6 Tf 1 0 0 1 62.00 286.39 Tm (academic review panel.) Tj ET
+0.059 0.298 0.298 rg
+BT /F2 10.2 Tf 1 0 0 1 44.00 261.89 Tm (EDUCATION) Tj ET
+0.80 w 0.820 0.835 0.859 RG
+44.00 257.89 m 551.28 257.89 l S
+0.067 0.094 0.153 rg
+BT /F2 10.2 Tf 1 0 0 1 44.00 243.89 Tm (Doctor of Pharmacy \(D.Pharm\) - University of Nigeria, Nsukka \(UNN\)) Tj ET
+0.216 0.255 0.318 rg
+BT /F1 9.0 Tf 1 0 0 1 446.70 243.89 Tm (Expected Graduation: 2027) Tj ET
+0.059 0.298 0.298 rg
+BT /F1 9.1 Tf 1 0 0 1 44.00 231.39 Tm (Training in quantitative experimental methods, scientific documentation, and pharmaceutical operations.) Tj ET
+endstream
+endobj
+xref
+0 7
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000257 00000 n 
+0000000327 00000 n 
+0000000402 00000 n 
+trailer
+<< /Size 7 /Root 1 0 R >>
+startxref
+7185
+%%EOF
