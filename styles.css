@@ -467,6 +467,57 @@ img {
   gap: 0.75rem;
 }
 
+.tag-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin: 1rem 0 1.5rem;
+}
+
+.tag-pill {
+  display: inline-block;
+  padding: 0.24rem 0.62rem;
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--ink-muted);
+}
+
+.case-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  margin-top: 1.25rem;
+}
+
+.screenshot-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.5rem;
+}
+
+.callout-box {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--accent);
+  border-radius: 6px;
+  padding: 1.15rem 1.35rem;
+  color: var(--ink-muted);
+}
+
+.callout-box strong {
+  color: var(--ink);
+}
+
+.two-col-list {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2.5rem;
+  align-items: start;
+}
+
 /* Approach + Code */
 .approach-grid {
   display: grid;
@@ -754,7 +805,9 @@ img {
   .case-body,
   .approach-grid,
   .credentials-grid,
-  .contact-grid {
+  .contact-grid,
+  .screenshot-grid,
+  .two-col-list {
     grid-template-columns: 1fr;
   }
 

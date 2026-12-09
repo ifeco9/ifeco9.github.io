@@ -126,7 +126,64 @@
         <h2 class="section-title">Case studies &amp; quantitative research</h2>
         <p class="section-lead">Each project separates raw data context from analytical method, observed outputs, and practical recommendations.</p>
 
-        <!-- Case 1 -->
+        <!-- Case 1: FDA Drug Recalls (Real Data) -->
+        <article class="case-item">
+          <div class="case-header">
+            <div>
+              <div class="case-type">Portfolio Project · Real Public FDA Data · Python, pandas, Power BI &amp; DAX</div>
+              <h3>FDA Drug Recalls 2013 to 2024: What Drives the Most Serious Recalls?</h3>
+            </div>
+            <div style="display: flex; flex-wrap: wrap; gap: 0.5rem;">
+              <a class="btn btn-primary btn-sm" href="fda-drug-recalls.html">Read Case Study</a>
+              <a class="btn btn-secondary btn-sm" href="https://github.com/ifeco9/fda-drug-recalls-analytics" target="_blank" rel="noopener noreferrer">GitHub Repository ↗</a>
+            </div>
+          </div>
+
+          <div class="case-body">
+            <div>
+              <div class="case-summary-block">
+                <h4>Business Question</h4>
+                <p>A hospital pharmacy or procurement team receives recall notices every week. Most are low risk, while a few could cause serious harm or death. Which recalls matter most, and what do they have in common?</p>
+              </div>
+              <div class="case-summary-block">
+                <h4>Method</h4>
+                <p>Pulled real openFDA Drug Enforcement records in Python, aggregated 17,400 product rows into 3,947 recall events (2013 to 2024), merged firm name variants (17 firms with 30+ events; Pfizer includes Hospira), flagged injectables, and built a five-page Power BI Desktop story dashboard with DAX.</p>
+              </div>
+              <div class="case-summary-block">
+                <h4>Findings &amp; Recommendation</h4>
+              </div>
+              <ul class="case-bullets">
+                <li><strong>Unapproved products:</strong> 7% of events, yet 183 of 280 (65.4%) are Class I (most serious), against 14.7% (580 of 3,947) overall.</li>
+                <li><strong>Top causes &amp; injectables:</strong> Three causes (unapproved products 183, sterility 143, particulate matter 116) drive 76% of Class I recalls; injectables are Class I 20.4% of the time against 13.1% for other products.</li>
+                <li><strong>Recommendation:</strong> Track Class I events per quarter instead of total volume (flat at about 330 events/year), and prioritise supplier checks on unapproved products and sterile injectable specialists (correlation 0.90 across 17 large firms; association, not cause).</li>
+              </ul>
+            </div>
+
+            <div class="figure-stack">
+              <figure class="figure-card" style="margin: 0;">
+                <button class="figure-btn" type="button" data-lightbox-src="assets/fda-recalls/page2_causes.png" data-lightbox-title="FDA Drug Recalls Power BI Page 2: Serious Recall Drivers" data-lightbox-desc="Three problems account for 76% of Class I recalls, and injectable products are Class I 20.4% of the time against 13.1% for others (Power BI Desktop screenshot).">
+                  <img src="assets/fda-recalls/page2_causes.png" alt="Power BI Desktop screenshot showing Class I recall causes and injectable vs non-injectable rates">
+                </button>
+                <figcaption class="figure-caption">
+                  <span>Fig 1. Power BI Desktop: Class I Causes &amp; Injectables</span>
+                  <span>Click to enlarge</span>
+                </figcaption>
+              </figure>
+
+              <figure class="figure-card" style="margin: 0;">
+                <button class="figure-btn" type="button" data-lightbox-src="assets/fda-recalls/page3_speed.png" data-lightbox-title="FDA Drug Recalls Power BI Page 3: Classification Speed" data-lightbox-desc="Median days to classify fell from 49 in 2013 to 19 in 2024, while Class I recalls still take 57 days and 55.6% of 2024 recalls remain ongoing (Power BI Desktop screenshot).">
+                  <img src="assets/fda-recalls/page3_speed.png" alt="Power BI Desktop screenshot showing FDA classification speed trends and ongoing recall shares">
+                </button>
+                <figcaption class="figure-caption">
+                  <span>Fig 2. Power BI Desktop: Classification Speed</span>
+                  <span>Click to enlarge</span>
+                </figcaption>
+              </figure>
+            </div>
+          </div>
+        </article>
+
+        <!-- Case 2: Supply Chain (Simulated Dataset) -->
         <article class="case-item">
           <div class="case-header">
             <div>

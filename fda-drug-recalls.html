@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FDA Drug Recalls 2013 to 2024 | Okitor Ifeanyichukwu O'Brian</title>
+  <meta name="description" content="Case study on 3,947 real public FDA drug recall events (2013 to 2024) analysed with Python, pandas, Power BI Desktop, and DAX.">
+  <link rel="icon" type="image/jpeg" href="assets/okitor-portrait.jpg">
+  <link rel="apple-touch-icon" href="assets/okitor-portrait.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="index.html#top" class="brand">
+        <div class="brand-avatar">
+          <img src="assets/okitor-portrait.jpg" alt="Okitor Ifeanyichukwu O'Brian">
+        </div>
+        <div class="brand-text">
+          Okitor Ifeanyichukwu O'Brian
+          <span>Data &amp; Business Analyst · Abuja</span>
+        </div>
+      </a>
+
+      <nav class="nav-links" id="navLinks" aria-label="Primary navigation">
+        <a href="index.html#work">Case Studies</a>
+        <a href="index.html#approach">Approach</a>
+        <a href="index.html#credentials">Skills &amp; Education</a>
+        <a href="cv.html">CV</a>
+        <a href="index.html#contact">Contact</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a class="btn btn-secondary btn-sm" href="Okitor_Ifeanyichukwu_OBrian_CV.pdf" download>Download CV</a>
+        <button class="menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="navLinks">Menu</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Header / Summary -->
+    <section class="hero" style="padding-bottom: 3rem;">
+      <div class="container">
+        <div style="margin-bottom: 1.25rem;">
+          <a class="btn btn-secondary btn-sm" href="index.html#work">← Back to Case Studies</a>
+        </div>
+
+        <div class="kicker">Real Public Data · openFDA Drug Enforcement API · 2013 to 2024</div>
+        <h1 style="max-width: 24ch;">FDA Drug Recalls 2013 to 2024: What Drives the Most Serious Recalls?</h1>
+        <p class="hero-lead" style="margin-bottom: 1rem;">
+          An end-to-end analysis of 3,947 real public FDA recall events built with Python (pandas) for data collection and cleaning, paired with a five-page Power BI Desktop story dashboard using DAX.
+        </p>
+
+        <div class="tag-list" aria-label="Project tools and tags">
+          <span class="tag-pill">Python</span>
+          <span class="tag-pill">pandas</span>
+          <span class="tag-pill">Power BI</span>
+          <span class="tag-pill">DAX</span>
+          <span class="tag-pill">openFDA API</span>
+          <span class="tag-pill">Real data</span>
+        </div>
+
+        <div class="case-actions" style="margin-bottom: 2.25rem;">
+          <a class="btn btn-primary" href="https://github.com/ifeco9/fda-drug-recalls-analytics" target="_blank" rel="noopener noreferrer">GitHub Repository ↗</a>
+          <a class="btn btn-secondary" href="https://github.com/ifeco9/fda-drug-recalls-analytics/blob/main/notebook/drug_recalls_analysis.ipynb" target="_blank" rel="noopener noreferrer">View Python Notebook ↗</a>
+        </div>
+
+        <div class="hero-metrics">
+          <div>
+            <strong>3,947</strong>
+            <span>Recall events analysed (2013 to 2024)</span>
+          </div>
+          <div>
+            <strong>580 (14.7%)</strong>
+            <span>Class I events (most serious risk)</span>
+          </div>
+          <div>
+            <strong>24 days</strong>
+            <span>Median classification time overall</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Business Question & Recommendation -->
+    <section class="section section-surface">
+      <div class="container numbers-grid">
+        <div>
+          <div class="kicker">Business Question</div>
+          <h2 class="section-title">Which recalls matter most?</h2>
+          <p style="color: var(--ink-muted); margin: 0 0 1.25rem;">
+            A hospital pharmacy or procurement team gets recall notices every week. Most are low risk. A few could cause serious harm or death. <strong>Which recalls should they worry about most, and what do those recalls have in common?</strong>
+          </p>
+          <div class="callout-box">
+            <strong>Recommendation:</strong> Do not monitor recall volume alone. Prioritise supplier checks on unapproved products and on firms that specialise in sterile injectables. Track Class I events per quarter, because total recalls are flat and hide the serious ones.
+          </div>
+        </div>
+
+        <div>
+          <div class="kicker">Headline Findings</div>
+          <p style="color: var(--ink-muted); margin: 0 0 1rem; font-size: 0.94rem;">
+            All figures below count recall events (3,947 events from 2013 to 2024). Class I is the most serious FDA class: a product could cause serious harm or death (580 events, or 14.7%).
+          </p>
+          <ol class="case-bullets" style="padding-left: 1.25rem;">
+            <li><strong>Unapproved and illegal products are rare but dangerous.</strong> They are 7% of events, yet 183 of 280 (65.4%) are Class I.</li>
+            <li><strong>Three causes drive 76% of Class I recalls.</strong> Unapproved products (183), sterility failures (143), and particulate matter (116) account for 442 of 580.</li>
+            <li><strong>Some causes are almost never serious.</strong> Nitrosamine impurity and manufacturing-process (CGMP) events, 595 together, produced no Class I recalls.</li>
+            <li><strong>Injectables are more often Class I.</strong> 20.4% against 13.1% for other products. They are 22% of events but 31% of Class I events (180 of 580).</li>
+            <li><strong>The biggest recallers are not the most dangerous.</strong> Among the 17 firms with 30 or more events, four injectable specialists have Class I rates of 20% or more: Baxter (24.6%), Pfizer including Hospira (24.4%), Fresenius Kabi (23.1%), and PharMEDium (20.0%). Between 74% and 100% of their events are injectables. Nine of the 17 firms, including high-volume generic makers Teva, Lupin, and Dr. Reddy's, are under 5%.</li>
+            <li><strong>Volume is flat.</strong> About 330 recall events a year, with no upward trend.</li>
+            <li><strong>Class I recalls take longest to classify.</strong> Median 57 days against 21 for Class II and 22 for Class III. Overall classification time fell from 49 days in 2013 to 19 in 2024.</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- Power BI Desktop Screenshots -->
+    <section class="section">
+      <div class="container">
+        <div class="kicker">Power BI Desktop Story Dashboard</div>
+        <h2 class="section-title">Dashboard screenshots</h2>
+        <p class="section-lead">
+          Built as a five-page Power BI Desktop file using takeaway titles and one orange accent colour. Shown below as static screenshots (the report is not published online as an interactive dashboard). Page 4 is omitted here pending replacement of the pre-merge firm screenshot with the 17-firm merged view. Click any screenshot to enlarge.
+        </p>
+
+        <div class="screenshot-grid">
+          <figure class="figure-card" style="margin: 0;">
+            <button class="figure-btn" type="button" data-lightbox-src="assets/fda-recalls/page1_overview.png" data-lightbox-title="Page 1: Overview of Serious FDA Drug Recalls" data-lightbox-desc="Pre-fix Power BI Desktop screenshot: Events card shows '4K' instead of 3,947 and the chart shows 8 bars before adding the two 0.0% Class I categories.">
+              <img src="assets/fda-recalls/page1_overview.png" alt="Power BI Page 1 overview showing % Class I by recall reason category and annual event volume from 2013 to 2024">
+            </button>
+            <figcaption class="figure-caption">
+              <span><strong>Page 1:</strong> Two in three unapproved-product recalls are Class I (pre-fix screenshot: card displays "4K" and 8 bars before DAX update).</span>
+              <span>Enlarge</span>
+            </figcaption>
+          </figure>
+
+          <figure class="figure-card" style="margin: 0;">
+            <button class="figure-btn" type="button" data-lightbox-src="assets/fda-recalls/page2_causes.png" data-lightbox-title="Page 2: Three Problems Account for 76% of Class I Recalls" data-lightbox-desc="Class I event counts by reason, events vs. % Class I scatter plot, and injectable (20.4%) vs. non-injectable (13.1%) comparison.">
+              <img src="assets/fda-recalls/page2_causes.png" alt="Power BI Page 2 showing unapproved products, sterility, and particulate matter driving 442 of 580 Class I recalls, plus injectable comparison">
+            </button>
+            <figcaption class="figure-caption">
+              <span><strong>Page 2:</strong> Three problems account for 76% of the most serious recalls, with injectables at 20.4% vs. 13.1%.</span>
+              <span>Enlarge</span>
+            </figcaption>
+          </figure>
+
+          <figure class="figure-card" style="margin: 0;">
+            <button class="figure-btn" type="button" data-lightbox-src="assets/fda-recalls/page3_speed.png" data-lightbox-title="Page 3: FDA Classification Speed and Ongoing Recalls" data-lightbox-desc="Median days to classify dropped from 49 in 2013 to 19 in 2024; Class I takes a median 57 days; 55.6% of 2024 recalls remain ongoing.">
+              <img src="assets/fda-recalls/page3_speed.png" alt="Power BI Page 3 showing median days to classify dropping from 49 to 19, Class I at 57 days, and 55.6% of 2024 recalls ongoing">
+            </button>
+            <figcaption class="figure-caption">
+              <span><strong>Page 3:</strong> Classification dropped from 49 days in 2013 to 19 in 2024, while Class I takes 57 days.</span>
+              <span>Enlarge</span>
+            </figcaption>
+          </figure>
+
+          <figure class="figure-card" style="margin: 0;">
+            <button class="figure-btn" type="button" data-lightbox-src="assets/fda-recalls/page5_actions.png" data-lightbox-title="Page 5: Findings, Interpretation, and Next Steps" data-lightbox-desc="Summary page separating observed facts, possible explanations, assumptions, and procurement actions (screenshot taken before updating firm-level text to 17 merged firms).">
+              <img src="assets/fda-recalls/page5_actions.png" alt="Power BI Page 5 executive summary separating What we found, What it means, and What I would do next">
+            </button>
+            <figcaption class="figure-caption">
+              <span><strong>Page 5:</strong> What this means and what to do next, keeping observed facts separate from assumptions.</span>
+              <span>Enlarge</span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- Method & Limitations -->
+    <section class="section section-surface">
+      <div class="container two-col-list">
+        <div>
+          <div class="kicker">Method</div>
+          <h2 class="section-title" style="font-size: 1.75rem;">How the pipeline works</h2>
+          <ol class="case-bullets" style="padding-left: 1.25rem;">
+            <li><strong>Pull:</strong> Collected data year by year from the openFDA Drug Enforcement API with Python <code>requests</code> (about 17,400 product rows for 2012 to 2025) and filtered to complete years 2013 to 2024.</li>
+            <li><strong>Clean:</strong> Parsed dates, trimmed and standardised firm names, computed <code>days_to_classify</code> and <code>days_to_terminate</code>, and dropped 1 row with a negative duration.</li>
+            <li><strong>Categorise:</strong> Grouped free-text recall reasons into 12 categories using ordered keyword rules.</li>
+            <li><strong>Count events, not products:</strong> Aggregated to 3,947 recall events (<code>event_id</code>) so multi-product recalls do not overstate counts, keeping each event's most severe class.</li>
+            <li><strong>Merge firms and flag injectables:</strong> Normalised firm names (merging Hospira into Pfizer) and flagged injectables from product descriptions, excluding oral, nasal, ophthalmic, and inhalation products.</li>
+            <li><strong>Visualise:</strong> Exported clean event-level and firm-level CSVs into Power BI Desktop and built DAX measures (<code>Events</code>, <code>Class I Events</code>, <code>% Class I</code>, <code>Median Days to Classify</code>).</li>
+          </ol>
+        </div>
+
+        <div>
+          <div class="kicker">Limitations</div>
+          <h2 class="section-title" style="font-size: 1.75rem;">Scope and caveats</h2>
+          <ul class="case-bullets">
+            <li><strong>Event counts, not unit rates:</strong> Product quantity is not available in a comparable form, so large firms are not adjusted for how much they ship.</li>
+            <li><strong>Keyword classification:</strong> Reason categories and the injectable flag come from keyword rules and can misclassify edge cases.</li>
+            <li><strong>Single category per event:</strong> Assigning one reason category per event means dashboard bar totals can differ slightly from tables that count an event under every matching keyword.</li>
+            <li><strong>Censored closure times:</strong> Closure durations include only closed recalls, which understates true time. More than half (55.6%) of 2024 events are still ongoing.</li>
+            <li><strong>Association, not cause:</strong> The firm-level correlation (0.90) between injectable share and Class I rate rests on 17 firms and is driven mainly by four. It is an association, not proof of cause.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Links -->
+    <section class="section">
+      <div class="container">
+        <div class="kicker">Project Links</div>
+        <h2 class="section-title" style="font-size: 1.75rem;">Inspect the code and data</h2>
+        <p style="color: var(--ink-muted); max-width: 60ch;">
+          The full cleaned CSVs, Colab notebook, Python script, DAX measures, and verification log live in the project repository.
+        </p>
+        <div class="case-actions">
+          <a class="btn btn-primary" href="https://github.com/ifeco9/fda-drug-recalls-analytics" target="_blank" rel="noopener noreferrer">Open GitHub Repo ↗</a>
+          <a class="btn btn-secondary" href="https://github.com/ifeco9/fda-drug-recalls-analytics/blob/main/notebook/drug_recalls_analysis.ipynb" target="_blank" rel="noopener noreferrer">Open Notebook (.ipynb) ↗</a>
+          <a class="btn btn-secondary" href="index.html#work">Back to Portfolio</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>© 2026 Okitor Ifeanyichukwu O'Brian</div>
+      <div>Abuja, Nigeria · <a href="cv.html" style="text-decoration: underline;">Printable CV</a></div>
+    </div>
+  </footer>
+
+  <!-- Lightbox Modal -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lightboxTitle">
+    <div class="lightbox-inner">
+      <div class="lightbox-top">
+        <strong id="lightboxTitle"></strong>
+        <button class="btn btn-secondary btn-sm" id="lightboxClose" type="button">Close</button>
+      </div>
+      <img id="lightboxImg" src="" alt="">
+      <p class="lightbox-desc" id="lightboxDesc"></p>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
