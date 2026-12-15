@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Customer Churn KPI Dashboard | Okitor Ifeanyichukwu O'Brian</title>
+  <meta name="claude:search" content="A case study page for a customer churn KPI dashboard built in Excel with a Power BI model. It shows churn findings, dashboard previews and charts, method and limitations.">
+  <meta name="description" content="Excel and Power BI KPI dashboard on 7,043 telecom customers: who churns and how much monthly revenue it costs.">
+  <link rel="icon" type="image/jpeg" href="assets/okitor-portrait.jpg">
+  <link rel="apple-touch-icon" href="assets/okitor-portrait.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="index.html#top" class="brand">
+        <div class="brand-avatar">
+          <img src="assets/okitor-portrait.jpg" alt="Okitor Ifeanyichukwu O'Brian">
+        </div>
+        <div class="brand-text">
+          Okitor Ifeanyichukwu O'Brian
+          <span>Data &amp; Business Analyst · Abuja</span>
+        </div>
+      </a>
+
+      <nav class="nav-links" id="navLinks" aria-label="Primary navigation">
+        <a href="index.html#work">Case Studies</a>
+        <a href="index.html#approach">Approach</a>
+        <a href="index.html#credentials">Skills &amp; Education</a>
+        <a href="cv.html">CV</a>
+        <a href="index.html#contact">Contact</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a class="btn btn-secondary btn-sm" href="Okitor_Ifeanyichukwu_OBrian_CV.pdf" download>Download CV</a>
+        <button class="menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="navLinks">Menu</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" style="padding-bottom: 3rem;">
+      <div class="container">
+        <div style="margin-bottom: 1.25rem;"><a class="btn btn-secondary btn-sm" href="index.html#work">← Back to Case Studies</a></div>
+        <div class="kicker">Sample Data · IBM Telco Customer Churn · Excel, Power Query &amp; Power BI</div>
+        <h1 style="max-width: 24ch;">Customer Churn KPI Dashboard: Who Leaves, and What Does It Cost?</h1>
+        <p class="hero-lead" style="margin-bottom: 1rem;">
+          An Excel KPI dashboard built on live COUNTIFS and SUMIFS formulas, with a matching Power Query and DAX model for Power BI, covering 7,043 customers of a fictional telecom company.
+        </p>
+        <div class="tag-list" aria-label="Project tools and tags">
+          <span class="tag-pill">Excel</span><span class="tag-pill">COUNTIFS / SUMIFS</span><span class="tag-pill">Power Query</span>
+          <span class="tag-pill">Power BI</span><span class="tag-pill">DAX</span><span class="tag-pill">Sample data</span>
+        </div>
+        <div class="case-actions" style="margin-bottom: 2.25rem;">
+          <a class="btn btn-primary" href="telco-churn-live.html">Open Interactive Dashboard</a>
+          <a class="btn btn-secondary" href="telco-churn-dashboard/excel/Telco_Churn_KPI_Dashboard.xlsx" download>Download Excel Workbook</a>
+          <a class="btn btn-secondary" href="telco-churn-dashboard/powerbi/dax_measures.txt">DAX Measures ↗</a>
+        </div>
+        <div class="hero-metrics">
+          <div><strong>26.5%</strong><span>Customers churned (1,869 of 7,043)</span></div>
+          <div><strong>$139,131</strong><span>Monthly revenue lost (30.5% of MRR)</span></div>
+          <div><strong>51.4%</strong><span>Churn among month-to-month customers in their first year</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-surface">
+      <div class="container numbers-grid">
+        <div>
+          <div class="kicker">Business Question</div>
+          <h2 class="section-title">Where should retention start?</h2>
+          <p style="color: var(--ink-muted); margin: 0 0 1.25rem;">
+            A quarter of customers left in one quarter. <strong>Which customers leave, how much monthly revenue does that cost, and where should a retention team focus first?</strong>
+          </p>
+          <div class="callout-box">
+            <strong>Recommendation:</strong> Run a first-year onboarding and contract-upgrade offer for month-to-month customers (1,994 people). Every 10-point drop in their churn keeps about $11,600 of monthly revenue. Test it against a control group, and nudge electronic check payers to autopay.
+          </div>
+        </div>
+        <div>
+          <div class="kicker">Headline Findings</div>
+          <ol class="case-bullets" style="padding-left: 1.25rem;">
+            <li><strong>Contract is the biggest split.</strong> Month-to-month customers are 55% of the base but 89% of churners (42.7% churn, against 2.8% on two-year contracts).</li>
+            <li><strong>The first year is the danger zone.</strong> 47.4% churn in months 0 to 12, against 9.5% after four years. New month-to-month customers churn at 51.4% and account for 49% of lost monthly revenue.</li>
+            <li><strong>Electronic check payers churn at 45.3%</strong>, about three times the autopay rate. But 78% of them are also month-to-month, so the effects overlap.</li>
+            <li><strong>Support add-ons go with loyalty.</strong> 41.6% churn without tech support against 15.2% with it.</li>
+            <li><strong>Churners paid more.</strong> $74.44 a month against $61.27, so 26.5% of customers took 30.5% of revenue.</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="kicker">Dashboard and Charts</div>
+        <h2 class="section-title">What the workbook shows</h2>
+        <p class="section-lead">Every number on the dashboard is a live formula on the cleaned data, cross-checked against pandas. Click any image to enlarge.</p>
+        <div class="screenshot-grid">
+          <figure class="figure-card" style="margin: 0;">
+            <button class="figure-btn" type="button" data-lightbox-src="assets/telco-churn/00_excel_dashboard_preview.png" data-lightbox-title="Excel dashboard" data-lightbox-desc="Dashboard sheet of the Excel workbook: KPI cards, contract x tenure heatmap and churn charts, all driven by live formulas (rendered preview).">
+              <img src="assets/telco-churn/00_excel_dashboard_preview.png" alt="Excel dashboard with KPI cards, a heatmap and two bar charts">
+            </button>
+            <figcaption class="figure-caption"><span><strong>Fig 1:</strong> The Excel dashboard sheet (161 live formulas).</span><span>Enlarge</span></figcaption>
+          </figure>
+          <figure class="figure-card" style="margin: 0;">
+            <button class="figure-btn" type="button" data-lightbox-src="assets/telco-churn/01_contract_share.png" data-lightbox-title="Month-to-month customers are 55% of the base but 89% of churners" data-lightbox-desc="Share of customers vs share of churners by contract type.">
+              <img src="assets/telco-churn/01_contract_share.png" alt="Paired bars comparing customer share and churner share by contract">
+            </button>
+            <figcaption class="figure-caption"><span><strong>Fig 2:</strong> Contract type and churn.</span><span>Enlarge</span></figcaption>
+          </figure>
+          <figure class="figure-card" style="margin: 0;">
+            <button class="figure-btn" type="button" data-lightbox-src="assets/telco-churn/02_contract_tenure_heatmap.png" data-lightbox-title="New month-to-month customers churn at 51%" data-lightbox-desc="Churn rate by contract and tenure band.">
+              <img src="assets/telco-churn/02_contract_tenure_heatmap.png" alt="Heatmap of churn rate by contract and tenure band">
+            </button>
+            <figcaption class="figure-caption"><span><strong>Fig 3:</strong> Contract by tenure heatmap.</span><span>Enlarge</span></figcaption>
+          </figure>
+          <figure class="figure-card" style="margin: 0;">
+            <button class="figure-btn" type="button" data-lightbox-src="assets/telco-churn/03_payment_method.png" data-lightbox-title="Electronic check payers churn at three times the autopay rate" data-lightbox-desc="Churn rate by payment method. 78% of electronic check payers are also month-to-month.">
+              <img src="assets/telco-churn/03_payment_method.png" alt="Bar chart of churn rate by payment method">
+            </button>
+            <figcaption class="figure-caption"><span><strong>Fig 4:</strong> Churn by payment method.</span><span>Enlarge</span></figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-surface">
+      <div class="container two-col-list">
+        <div>
+          <div class="kicker">Method</div>
+          <h2 class="section-title" style="font-size: 1.75rem;">How it was built</h2>
+          <ol class="case-bullets" style="padding-left: 1.25rem;">
+            <li><strong>Clean:</strong> Found 11 blank TotalCharges, all brand-new customers (tenure 0), so set them to 0 and flagged them instead of dropping them. Recoded SeniorCitizen, added ChurnFlag, TenureBand, AddOnCount and AutoPay.</li>
+            <li><strong>Model in Excel:</strong> Loaded the data as an Excel Table and built segment tables with COUNTIFS, SUMIFS and AVERAGEIFS (161 formulas, zero errors).</li>
+            <li><strong>Visualise:</strong> KPI cards, a colour-scale heatmap and four charts on one dashboard sheet.</li>
+            <li><strong>Verify:</strong> Recomputed every KPI independently in pandas and matched them exactly.</li>
+            <li><strong>Power BI:</strong> Repeated the cleaning in Power Query (M) and wrote 9 DAX measures with expected values to check against.</li>
+          </ol>
+        </div>
+        <div>
+          <div class="kicker">Limitations</div>
+          <h2 class="section-title" style="font-size: 1.75rem;">Scope and caveats</h2>
+          <ul class="case-bullets">
+            <li><strong>Sample data:</strong> IBM's fictional telecom company, not a real business.</li>
+            <li><strong>One snapshot:</strong> A single quarter, so no trends over time.</li>
+            <li><strong>Association, not cause:</strong> Contract, tenure and payment method overlap. A controlled test would be needed to prove what reduces churn.</li>
+            <li><strong>Revenue measure:</strong> MRR lost uses the last monthly charge and excludes lifetime value.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="kicker">Project Files</div>
+        <h2 class="section-title" style="font-size: 1.75rem;">Inspect the work</h2>
+        <div class="case-actions">
+          <a class="btn btn-primary" href="telco-churn-dashboard/excel/Telco_Churn_KPI_Dashboard.xlsx" download>Excel Workbook</a>
+          <a class="btn btn-secondary" href="telco-churn-dashboard/powerbi/power_query_clean.m">Power Query (M) ↗</a>
+          <a class="btn btn-secondary" href="index.html#work">Back to Portfolio</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>© 2026 Okitor Ifeanyichukwu O'Brian</div>
+      <div>Abuja, Nigeria · <a href="cv.html" style="text-decoration: underline;">Printable CV</a></div>
+    </div>
+  </footer>
+
+  <!-- Lightbox Modal -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lightboxTitle">
+    <div class="lightbox-inner">
+      <div class="lightbox-top">
+        <strong id="lightboxTitle"></strong>
+        <button class="btn btn-secondary btn-sm" id="lightboxClose" type="button">Close</button>
+      </div>
+      <img id="lightboxImg" src="" alt="">
+      <p class="lightbox-desc" id="lightboxDesc"></p>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

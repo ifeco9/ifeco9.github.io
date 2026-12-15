@@ -1,0 +1,11 @@
+rnk,description,prescriptions,dispenses,cost,pct_paid_by_patient,cumulative_pct
+1,Clopidogrel 75 MG Oral Tablet,68,3336,1586037.0,98.7,10.6
+2,insulin isophane  human 70 UNT/ML / insulin  regular  human 30 UNT/ML Injectable Suspension [Humulin],2972,5379,1370178.0,60.3,19.7
+3,aspirin 81 MG Oral Capsule [Vazalore],28,5498,714410.0,99.8,24.4
+4,Digoxin 0.125 MG Oral Tablet,106,982,693794.0,91.9,29.1
+5,Alteplase 100 MG Injection,7,7,671034.0,11.7,33.5
+6,{24 (drospirenone 3 MG / ethinyl estradiol 0.02 MG Oral Tablet) / 4 (inert ingredients 1 MG Oral Tablet) } Pack [Yaz 28 Day],94,1079,504648.0,96.5,36.9
+7,{21 (ethinyl estradiol 0.03 MG / levonorgestrel 0.15 MG Oral Tablet) / 7 (inert ingredients 1 MG Oral Tablet) } Pack [Levora 0.15/30 28 Day],84,980,440585.0,96.3,39.8
+8,{28 (norethindrone 0.35 MG Oral Tablet) } Pack [Camila 28 Day],84,956,433862.0,96.7,42.7
+9,Simvastatin 20 MG Oral Tablet,61,2956,432452.0,98.7,45.6
+10,{5 (dienogest 2 MG / estradiol valerate 2 MG Oral Tablet) / 17 (dienogest 3 MG / estradiol valerate 2 MG Oral Tablet) / 2 (estradiol valerate 1 MG Oral Tablet) / 2 (estradiol valerate 3 MG Oral Tablet) / 2 (inert ingredients 1 MG Oral Tablet) } Pack [Natazia 28 Day],80,913,415026.0,95.6,48.3

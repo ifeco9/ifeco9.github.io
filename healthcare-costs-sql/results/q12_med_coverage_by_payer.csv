@@ -1,0 +1,10 @@
+payer_name,patients_with_rx,medication_cost,pct_covered,patient_paid_per_patient
+Cigna Health,126,827016.0,2.9,6376.0
+Humana,190,2478556.0,4.6,12448.0
+Blue Cross Blue Shield,97,1002042.0,6.0,9707.0
+Aetna,140,616028.0,7.5,4070.0
+Medicare,230,4713503.0,18.1,16791.0
+Anthem,144,1047222.0,20.6,5773.0
+UnitedHealthcare,96,1134129.0,20.6,9381.0
+Medicaid,192,1945552.0,23.9,7716.0
+Dual Eligible,54,592091.0,25.4,8184.0

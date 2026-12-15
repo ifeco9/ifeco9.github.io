@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Interactive Churn Dashboard | Okitor Ifeanyichukwu O'Brian</title>
+  <meta name="claude:search" content="An interactive two-page customer churn dashboard for a fictional telecom company, laid out like a Power BI report. Filter by internet service, contract, senior status and autopay to update KPI cards, a contract by tenure heatmap, churn bar charts and a revenue-at-risk table. Part of a data analyst portfolio.">
+  <meta name="description" content="Excel and Power BI KPI dashboard on 7,043 telecom customers: who churns and how much monthly revenue it costs.">
+  <link rel="icon" type="image/jpeg" href="assets/okitor-portrait.jpg">
+  <link rel="apple-touch-icon" href="assets/okitor-portrait.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .dash{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:clamp(14px,2.5vw,26px)}
+    .dash-tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px;border-bottom:1px solid var(--border)}
+    .dash-tabs button{font:inherit;font-weight:600;background:none;border:0;border-bottom:3px solid transparent;padding:10px 14px;min-height:44px;cursor:pointer;color:var(--ink-muted)}
+    .dash-tabs button[aria-selected=true]{color:var(--accent);border-bottom-color:var(--copper)}
+    .slicers{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-bottom:18px}
+    .slicer h4{margin:0 0 6px;font-size:.8rem;color:var(--ink-muted);font-weight:600}
+    .chips{display:flex;flex-wrap:wrap;gap:6px}
+    .chips button{font:inherit;font-size:.85rem;padding:6px 11px;min-height:36px;border-radius:999px;border:1px solid var(--border-strong);background:var(--surface);color:var(--ink);cursor:pointer}
+    .chips button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:#fff}
+    .chips button:focus-visible,.dash-tabs button:focus-visible{outline:2px solid var(--copper);outline-offset:2px}
+    .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:18px}
+    .kpi{background:var(--surface-subtle);border-radius:10px;padding:12px 14px}
+    .kpi span{display:block;font-size:.8rem;color:var(--ink-muted)}
+    .kpi strong{font-size:1.6rem;font-family:var(--font-serif);color:var(--accent)}
+    .kpi.bad strong{color:var(--copper)}
+    .dash-title{font-family:var(--font-serif);font-size:clamp(1.25rem,2.4vw,1.7rem);margin:0 0 14px;line-height:1.2}
+    .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:16px}
+    .panel{border:1px solid var(--border);border-radius:10px;padding:14px}
+    .panel h3{font-size:.95rem;margin:0 0 10px}
+    .heat{width:100%;border-collapse:collapse;font-size:.88rem}
+    .heat th,.heat td{padding:8px 6px;text-align:center;border:1px solid var(--surface)}
+    .heat th{font-weight:600;color:var(--ink-muted);font-size:.8rem}
+    .heat td.rowh{text-align:left;font-weight:600}
+    .bar-row{display:grid;grid-template-columns:minmax(0,9.5em) minmax(0,1fr) 4.2em;align-items:center;gap:8px;margin:7px 0;font-size:.86rem}
+    .bar-track{background:var(--surface-subtle);border-radius:4px;height:20px}
+    .bar-fill{height:100%;background:var(--accent);border-radius:0 4px 4px 0}
+    .bar-fill.hot{background:var(--copper)}
+    .bar-row b{text-align:right;font-variant-numeric:tabular-nums}
+    .gbar{display:flex;gap:3px;align-items:center;margin:3px 0}
+    .legend{display:flex;gap:14px;flex-wrap:wrap;font-size:.8rem;color:var(--ink-muted);margin-bottom:8px}
+    .legend i{display:inline-block;width:11px;height:11px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+    .scroll{overflow-x:auto}
+    .rt{width:100%;border-collapse:collapse;font-size:.86rem;font-variant-numeric:tabular-nums}
+    .rt th,.rt td{padding:7px 8px;border-bottom:1px solid var(--border);text-align:right;white-space:nowrap}
+    .rt th:first-child,.rt td:first-child,.rt th:nth-child(2),.rt td:nth-child(2){text-align:left}
+    .note{font-size:.8rem;color:var(--ink-muted);margin-top:12px}
+    .empty{padding:20px;text-align:center;color:var(--ink-muted)}
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="index.html#top" class="brand">
+        <div class="brand-avatar">
+          <img src="assets/okitor-portrait.jpg" alt="Okitor Ifeanyichukwu O'Brian">
+        </div>
+        <div class="brand-text">
+          Okitor Ifeanyichukwu O'Brian
+          <span>Data &amp; Business Analyst · Abuja</span>
+        </div>
+      </a>
+
+      <nav class="nav-links" id="navLinks" aria-label="Primary navigation">
+        <a href="index.html#work">Case Studies</a>
+        <a href="index.html#approach">Approach</a>
+        <a href="index.html#credentials">Skills &amp; Education</a>
+        <a href="cv.html">CV</a>
+        <a href="index.html#contact">Contact</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a class="btn btn-secondary btn-sm" href="Okitor_Ifeanyichukwu_OBrian_CV.pdf" download>Download CV</a>
+        <button class="menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="navLinks">Menu</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" style="padding-bottom: 2rem;">
+      <div class="container">
+        <div style="margin-bottom: 1.25rem;display:flex;gap:.5rem;flex-wrap:wrap">
+          <a class="btn btn-secondary btn-sm" href="telco-churn-dashboard.html">← Case study</a>
+          <a class="btn btn-secondary btn-sm" href="index.html#work">All case studies</a>
+        </div>
+        <div class="kicker">Interactive dashboard · IBM Telco sample data (fictional company)</div>
+        <h1 style="max-width: 26ch;">Customer churn dashboard</h1>
+        <p class="hero-lead" style="margin-bottom:0">A two-page report laid out like the Power BI build. Click the filters to slice all 7,043 customers. Every number is computed live in your browser from the cleaned data, using the same logic as the DAX measures.</p>
+      </div>
+    </section>
+    <section class="section" style="padding-top:0">
+      <div class="container">
+        <div class="dash">
+          <div class="dash-tabs" role="tablist">
+            <button role="tab" id="t1" aria-selected="true" data-p="1">1. Who leaves?</button>
+            <button role="tab" id="t2" aria-selected="false" data-p="2">2. Where is the revenue at risk?</button>
+          </div>
+          <div class="slicers" id="slicers"></div>
+          <div class="kpis" id="kpis"></div>
+          <div id="p1">
+            <h2 class="dash-title" id="title1"></h2>
+            <div class="grid2">
+              <div class="panel"><h3>Churn rate by contract and tenure</h3><div class="scroll" id="heat"></div></div>
+              <div class="panel"><h3>Churn rate by contract</h3><div id="bContract"></div></div>
+              <div class="panel"><h3>Churn rate by payment method</h3><div id="bPay"></div></div>
+              <div class="panel"><h3>Churn rate by tech support</h3><div id="bTech"></div></div>
+            </div>
+          </div>
+          <div id="p2" hidden>
+            <h2 class="dash-title" id="title2"></h2>
+            <div class="grid2">
+              <div class="panel"><h3>Monthly revenue lost by tenure, split by contract</h3><div class="legend" id="leg"></div><div id="gbars"></div></div>
+              <div class="panel"><h3>Recommendations</h3>
+                <ol class="case-bullets" style="padding-left:1.2rem;margin:0">
+                  <li><strong>First-year onboarding and contract-upgrade offer</strong> for month-to-month customers in months 0 to 12. Test it against a control group.</li>
+                  <li><strong>Autopay nudge</strong> for electronic check payers, measured against those who don't switch.</li>
+                  <li><strong>Bundle tech support or online security</strong> into fiber plans for 6 months, and track that cohort's churn.</li>
+                </ol>
+              </div>
+            </div>
+            <div class="panel" style="margin-top:16px"><h3>Segments ranked by monthly revenue lost</h3><div class="scroll" id="tbl"></div></div>
+          </div>
+          <p class="note">Monthly revenue lost = the sum of MonthlyCharges for churned customers. These are associations in one quarter's snapshot, not proven causes. Data: IBM Telco Customer Churn sample (fictional company).</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>© 2026 Okitor Ifeanyichukwu O'Brian</div>
+      <div>Abuja, Nigeria · <a href="cv.html" style="text-decoration: underline;">Printable CV</a></div>
+    </div>
+  </footer>
+
+  <!-- Lightbox Modal -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lightboxTitle">
+    <div class="lightbox-inner">
+      <div class="lightbox-top">
+        <strong id="lightboxTitle"></strong>
+        <button class="btn btn-secondary btn-sm" id="lightboxClose" type="button">Close</button>
+      </div>
+      <img id="lightboxImg" src="" alt="">
+      <p class="lightbox-desc" id="lightboxDesc"></p>
+    </div>
+  </div>
+
+  <script src="assets/telco-churn/dashboard-data.js"></script>
+  <script>
+  {
+    const T = window.TELCO, D = T.dims, O = T.order;
+    const rows = T.rows.split("|").map(s => {
+      const r = {}; O.forEach((k, i) => r[k] = +s[i]);
+      r.churn = +s[O.length]; r.mc = +s.slice(O.length + 1) / 100; return r;
+    });
+    const SLICE = [["InternetService", "Internet service"], ["Contract", "Contract"], ["SeniorCitizen", "Senior citizen"], ["AutoPay", "Autopay"]];
+    const sel = {}; SLICE.forEach(([k]) => sel[k] = new Set());
+    const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+    const pct = x => (x * 100).toFixed(1) + "%";
+    const usd = x => "$" + Math.round(x).toLocaleString("en-US");
+    const slicers = document.getElementById("slicers");
+    slicers.innerHTML = SLICE.map(([k, lab]) => `<div class="slicer"><h4>${esc(lab)}</h4><div class="chips">` +
+      D[k].map((v, i) => `<button type="button" aria-pressed="false" data-k="${k}" data-i="${i}">${esc(v)}</button>`).join("") + `</div></div>`).join("");
+    slicers.addEventListener("click", e => {
+      const b = e.target.closest("button"); if (!b) return;
+      const s = sel[b.dataset.k], i = +b.dataset.i;
+      s.has(i) ? s.delete(i) : s.add(i); b.setAttribute("aria-pressed", s.has(i)); draw();
+    });
+    document.querySelector(".dash-tabs").addEventListener("click", e => {
+      const b = e.target.closest("button"); if (!b) return;
+      document.querySelectorAll(".dash-tabs button").forEach(x => x.setAttribute("aria-selected", x === b));
+      document.getElementById("p1").hidden = b.dataset.p !== "1";
+      document.getElementById("p2").hidden = b.dataset.p !== "2";
+      try { location.hash = b.dataset.p === "2" ? "revenue" : "who-leaves"; } catch (_) {}
+    });
+    if (location.hash === "#revenue") document.getElementById("t2").click();
+    const agg = rs => { let n = 0, c = 0, m = 0, ml = 0; for (const r of rs) { n++; m += r.mc; if (r.churn) { c++; ml += r.mc; } } return { n, c, rate: n ? c / n : 0, m, ml }; };
+    const by = (rs, k) => D[k].map((v, i) => ({ v, ...agg(rs.filter(r => r[k] === i)) }));
+    const bars = (el, data) => {
+      const max = Math.max(0.0001, ...data.map(d => d.rate));
+      document.getElementById(el).innerHTML = data.map(d => d.n ? `<div class="bar-row"><span>${esc(d.v)}</span><div class="bar-track"><div class="bar-fill${d.rate >= 0.4 ? " hot" : ""}" style="width:${(d.rate / max * 100).toFixed(1)}%"></div></div><b>${pct(d.rate)}</b></div>` : `<div class="bar-row"><span>${esc(d.v)}</span><div class="bar-track"></div><b>–</b></div>`).join("");
+    };
+    const CC = ["var(--copper)", "var(--accent)", "#8aa0bd"];
+    document.getElementById("leg").innerHTML = D.Contract.map((v, i) => `<span><i style="background:${CC[i]}"></i>${esc(v)}</span>`).join("");
+    function draw() {
+      const rs = rows.filter(r => SLICE.every(([k]) => !sel[k].size || sel[k].has(r[k])));
+      const a = agg(rs);
+      document.getElementById("kpis").innerHTML = [
+        ["Customers", a.n.toLocaleString("en-US"), ""], ["Churned", a.c.toLocaleString("en-US"), ""],
+        ["Churn rate", pct(a.rate), "bad"], ["Monthly revenue lost", usd(a.ml), "bad"],
+        ["Share of revenue lost", pct(a.m ? a.ml / a.m : 0), "bad"]
+      ].map(([l, v, c]) => `<div class="kpi ${c}"><span>${l}</span><strong>${v}</strong></div>`).join("");
+      if (!a.n) {
+        ["heat", "bContract", "bPay", "bTech", "gbars", "tbl"].forEach(id => document.getElementById(id).innerHTML = '<div class="empty">No customers match these filters.</div>');
+        document.getElementById("title1").textContent = document.getElementById("title2").textContent = "No customers match these filters";
+        return;
+      }
+      document.getElementById("title1").textContent = `${pct(a.rate)} of these customers left, taking ${pct(a.ml / a.m)} of their monthly revenue`;
+      let h = `<table class="heat"><tr><th></th>${D.TenureBand.map(b => `<th>${esc(b)}</th>`).join("")}</tr>`;
+      const cells = [];
+      D.Contract.forEach((c, ci) => {
+        h += `<tr><td class="rowh">${esc(c)}</td>`;
+        D.TenureBand.forEach((b, bi) => {
+          const g = agg(rs.filter(r => r.Contract === ci && r.TenureBand === bi)); cells.push({ ct: c, b, ...g });
+          const t = Math.min(1, g.rate / 0.55);
+          h += g.n ? `<td style="background:color-mix(in srgb, #c2410c ${Math.round(t * 100)}%, transparent);color:${t > 0.6 ? "#fff" : "inherit"}" title="${g.n} customers, ${g.c} churned">${pct(g.rate)}</td>` : `<td>–</td>`;
+        });
+        h += "</tr>";
+      });
+      document.getElementById("heat").innerHTML = h + "</table>";
+      bars("bContract", by(rs, "Contract")); bars("bPay", by(rs, "PaymentMethod")); bars("bTech", by(rs, "TechSupport"));
+      const top = cells.filter(x => x.n).sort((x, y) => y.ml - x.ml);
+      document.getElementById("title2").textContent = top[0].ml ? `${top[0].ct} customers in months ${top[0].b.replace(" months","")} account for ${pct(top[0].ml / a.ml)} of monthly revenue lost` : "No revenue lost in this selection";
+      const gmax = Math.max(1, ...cells.map(x => x.ml));
+      document.getElementById("gbars").innerHTML = D.TenureBand.map((b, bi) => `<div style="margin:10px 0"><div style="font-size:.82rem;font-weight:600;margin-bottom:3px">${esc(b)}</div>` +
+        D.Contract.map((c, ci) => { const x = cells.find(z => z.b === b && z.ct === c); return `<div class="gbar"><div style="height:14px;width:${(x.ml / gmax * 80).toFixed(1)}%;background:${CC[ci]};border-radius:0 3px 3px 0"></div><span style="font-size:.78rem;color:var(--ink-muted)">${x.ml ? usd(x.ml) : ""}</span></div>`; }).join("") + `</div>`).join("");
+      document.getElementById("tbl").innerHTML = `<table class="rt"><tr><th>Contract</th><th>Tenure</th><th>Customers</th><th>Churned</th><th>Churn rate</th><th>Revenue lost / month</th></tr>` +
+        top.map(x => `<tr><td>${esc(x.ct)}</td><td>${esc(x.b)}</td><td>${x.n.toLocaleString("en-US")}</td><td>${x.c.toLocaleString("en-US")}</td><td>${pct(x.rate)}</td><td>${usd(x.ml)}</td></tr>`).join("") + "</table>";
+    }
+    draw();
+  }
+  </script>
+  <script src="app.js"></script>
+</body>
+</html>

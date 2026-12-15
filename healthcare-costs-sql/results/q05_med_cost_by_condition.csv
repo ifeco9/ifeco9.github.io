@@ -1,0 +1,11 @@
+condition,patients,medication_cost,cost_per_patient,pct_of_med_cost
+(no reason recorded),773,10641995.0,13767.0,70.8
+Prediabetes (finding),35,944302.0,26980.0,6.3
+Atrial fibrillation (disorder),11,812839.0,73894.0,5.4
+Diabetes mellitus type 2 (disorder),46,481487.0,10467.0,3.2
+Chronic obstructive bronchitis (disorder),9,253065.0,28118.0,1.7
+Childhood asthma (disorder),59,217520.0,3687.0,1.4
+Patient referral for dental care (procedure),702,179057.0,255.0,1.2
+Pulmonary emphysema (disorder),8,161519.0,20190.0,1.1
+Gingivitis (disorder),618,154369.0,250.0,1.0
+Child attention deficit disorder (disorder),8,134365.0,16796.0,0.9

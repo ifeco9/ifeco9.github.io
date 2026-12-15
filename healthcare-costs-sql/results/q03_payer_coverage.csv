@@ -1,0 +1,11 @@
+payer_name,patients,encounters,billed,pct_covered,patient_paid_per_encounter
+Dual Eligible,56,2365,4910930.0,98.5,31.0
+Medicaid,212,6782,20686421.0,98.2,56.0
+UnitedHealthcare,104,3457,11540527.0,80.9,637.0
+Medicare,238,12645,24855724.0,79.9,395.0
+Anthem,162,2567,7657776.0,78.3,648.0
+Blue Cross Blue Shield,100,3211,10398782.0,65.4,1121.0
+Cigna Health,148,2365,7559994.0,62.8,1190.0
+Humana,196,6184,21140780.0,62.5,1282.0
+Aetna,163,2486,6874764.0,55.0,1244.0
+NO_INSURANCE,87,3301,7636251.0,0.0,2313.0

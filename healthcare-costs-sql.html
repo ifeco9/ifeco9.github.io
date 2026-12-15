@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Healthcare Costs in SQL | Okitor Ifeanyichukwu O'Brian</title>
+  <meta name="claude:search" content="A case study page analysing synthetic patient records with SQL to show who pays for healthcare and what drives cost. It shows headline findings, four charts, method and limitations.">
+  <meta name="description" content="SQL case study on 45,363 synthetic patient encounters: who pays for care, what drives cost, and where patients carry out-of-pocket risk.">
+  <link rel="icon" type="image/jpeg" href="assets/okitor-portrait.jpg">
+  <link rel="apple-touch-icon" href="assets/okitor-portrait.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="index.html#top" class="brand">
+        <div class="brand-avatar">
+          <img src="assets/okitor-portrait.jpg" alt="Okitor Ifeanyichukwu O'Brian">
+        </div>
+        <div class="brand-text">
+          Okitor Ifeanyichukwu O'Brian
+          <span>Data &amp; Business Analyst · Abuja</span>
+        </div>
+      </a>
+
+      <nav class="nav-links" id="navLinks" aria-label="Primary navigation">
+        <a href="index.html#work">Case Studies</a>
+        <a href="index.html#approach">Approach</a>
+        <a href="index.html#credentials">Skills &amp; Education</a>
+        <a href="cv.html">CV</a>
+        <a href="index.html#contact">Contact</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a class="btn btn-secondary btn-sm" href="Okitor_Ifeanyichukwu_OBrian_CV.pdf" download>Download CV</a>
+        <button class="menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="navLinks">Menu</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" style="padding-bottom: 3rem;">
+      <div class="container">
+        <div style="margin-bottom: 1.25rem;">
+          <a class="btn btn-secondary btn-sm" href="index.html#work">← Back to Case Studies</a>
+        </div>
+        <div class="kicker">Synthetic Data · Synthea EHR · SQL (SQLite) · 2017 to 2026</div>
+        <h1 style="max-width: 24ch;">Healthcare Costs in SQL: Who Pays, and What Drives the Bill?</h1>
+        <p class="hero-lead" style="margin-bottom: 1rem;">
+          A SQL analysis of 45,363 encounters and 32,697 prescriptions for 1,038 synthetic patients, using joins, CTEs, views and window functions to show where money goes and who carries the cost.
+        </p>
+        <div class="tag-list" aria-label="Project tools and tags">
+          <span class="tag-pill">SQL</span>
+          <span class="tag-pill">SQLite</span>
+          <span class="tag-pill">Window functions</span>
+          <span class="tag-pill">CTEs</span>
+          <span class="tag-pill">Data quality</span>
+          <span class="tag-pill">Synthetic data</span>
+        </div>
+        <div class="case-actions" style="margin-bottom: 2.25rem;">
+          <a class="btn btn-primary" href="healthcare-costs-sql/sql/03_analysis.sql">View the SQL ↗</a>
+          <a class="btn btn-secondary" href="healthcare-costs-sql/README.md">Project README ↗</a>
+        </div>
+        <div class="hero-metrics">
+          <div><strong>72% vs 14%</strong><span>Insurer share of visit costs vs drug costs</span></div>
+          <div><strong>61%</strong><span>Share of spend from the costliest 20% of patients</span></div>
+          <div><strong>$136.7M</strong><span>Simulation error caught and corrected before analysis</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-surface">
+      <div class="container numbers-grid">
+        <div>
+          <div class="kicker">Business Question</div>
+          <h2 class="section-title">Who actually pays for care?</h2>
+          <p style="color: var(--ink-muted); margin: 0 0 1.25rem;">
+            A health plan finance team wants to know <strong>where the money goes, how much the insurer pays versus the patient, and which patients and payers carry the most risk.</strong>
+          </p>
+          <div class="callout-box">
+            <strong>Recommendation:</strong> Close the prescription coverage gap first, starting with the four payers that cover under 10% of drug costs. Then put case management on the 52 patients (top 5%) who drive a quarter of spend, and track 30-day readmissions monthly against the 13.9% baseline.
+          </div>
+        </div>
+        <div>
+          <div class="kicker">Headline Findings</div>
+          <p style="color: var(--ink-muted); margin: 0 0 1rem; font-size: 0.94rem;">
+            Window: 1 Jan 2017 to 14 Dec 2026. Total cost $138.3M ($123.3M visits and procedures, $15.0M prescriptions). Insurers paid 65.8% overall.
+          </p>
+          <ol class="case-bullets" style="padding-left: 1.25rem;">
+            <li><strong>The coverage gap.</strong> Insurers paid 72.1% of visit costs but only 14.4% of prescription costs.</li>
+            <li><strong>Four payers barely cover drugs.</strong> Cigna 2.9%, Humana 4.6%, Blue Cross Blue Shield 6.0% and Aetna 7.5%.</li>
+            <li><strong>Uninsured exposure.</strong> Uninsured patients paid $2,313 per encounter, against $56 for Medicaid.</li>
+            <li><strong>Cost is concentrated.</strong> The top 5% of patients (52) generated 24.4% of spend, and the top 20% generated 61.5%.</li>
+            <li><strong>Chronic disease uplift.</strong> Patients with type 2 diabetes cost 44.6% more, and those with hypertension 43.3% more (association only, as these patients are also older).</li>
+            <li><strong>Readmissions.</strong> 51 of 366 inpatient stays (13.9%) were followed by another admission within 30 days.</li>
+            <li><strong>Rising cost.</strong> Annual encounter cost grew 25.6% from 2017 ($11.10M) to 2025 ($13.94M).</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="kicker">Charts</div>
+        <h2 class="section-title">Four takeaways</h2>
+        <p class="section-lead">Each chart is built from a saved SQL query result. Click any chart to enlarge.</p>
+        <div class="screenshot-grid">
+          <figure class="figure-card" style="margin: 0;">
+            <button class="figure-btn" type="button" data-lightbox-src="assets/healthcare-costs/01_coverage_gap.png" data-lightbox-title="Insurers pay 72% of visit costs but 14% of drug costs" data-lightbox-desc="Share of billed cost paid by the insurer, all payers combined (q11).">
+              <img src="assets/healthcare-costs/01_coverage_gap.png" alt="Bar chart: insurers covered 72% of visit and procedure costs and 14% of prescription costs">
+            </button>
+            <figcaption class="figure-caption">
+              <span><strong>Fig 1:</strong> The coverage gap between visits and prescriptions.</span>
+              <span>Enlarge</span>
+            </figcaption>
+          </figure>
+          <figure class="figure-card" style="margin: 0;">
+            <button class="figure-btn" type="button" data-lightbox-src="assets/healthcare-costs/02_med_coverage_by_payer.png" data-lightbox-title="Four commercial insurers cover under 10% of drug costs" data-lightbox-desc="Prescription cost covered by each payer, insured patients only (q12).">
+              <img src="assets/healthcare-costs/02_med_coverage_by_payer.png" alt="Bar chart of prescription coverage by payer, from Dual Eligible 25.4% down to Cigna 2.9%">
+            </button>
+            <figcaption class="figure-caption">
+              <span><strong>Fig 2:</strong> Drug coverage by payer.</span>
+              <span>Enlarge</span>
+            </figcaption>
+          </figure>
+          <figure class="figure-card" style="margin: 0;">
+            <button class="figure-btn" type="button" data-lightbox-src="assets/healthcare-costs/03_cost_concentration.png" data-lightbox-title="The costliest 20% of patients account for 61% of spend" data-lightbox-desc="Patients ranked by cost using NTILE(20) (q06).">
+              <img src="assets/healthcare-costs/03_cost_concentration.png" alt="Paired bars comparing share of patients with share of cost for four patient groups">
+            </button>
+            <figcaption class="figure-caption">
+              <span><strong>Fig 3:</strong> Cost concentration (NTILE window function).</span>
+              <span>Enlarge</span>
+            </figcaption>
+          </figure>
+          <figure class="figure-card" style="margin: 0;">
+            <button class="figure-btn" type="button" data-lightbox-src="assets/healthcare-costs/04_avg_cost_by_setting.png" data-lightbox-title="Hospital and nursing-facility stays average $10k to $16k each" data-lightbox-desc="Average billed cost per encounter for the six largest care settings (q02).">
+              <img src="assets/healthcare-costs/04_avg_cost_by_setting.png" alt="Bar chart of average cost per encounter by care setting">
+            </button>
+            <figcaption class="figure-caption">
+              <span><strong>Fig 4:</strong> Average cost per encounter by setting.</span>
+              <span>Enlarge</span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-surface">
+      <div class="container two-col-list">
+        <div>
+          <div class="kicker">Method</div>
+          <h2 class="section-title" style="font-size: 1.75rem;">How the analysis works</h2>
+          <ol class="case-bullets" style="padding-left: 1.25rem;">
+            <li><strong>Generate:</strong> Simulated 1,142 Massachusetts patients with Synthea (seed 42) and exported CSVs.</li>
+            <li><strong>Model:</strong> Designed a schema of 7 tables with primary keys, foreign keys and indexes, and dropped personal-looking fields on load.</li>
+            <li><strong>Check quality:</strong> Ran 5 checks (duplicates, cost logic, orphan records, history coverage, implausible prescriptions).</li>
+            <li><strong>Fix:</strong> Found alteplase, a single-dose injection, recorded as up to 282 dispenses. Capped it at one in a <code>medications_clean</code> view, removing $136.7M of false cost.</li>
+            <li><strong>Analyse:</strong> Wrote 12 business queries using CTEs, <code>RANK</code>, <code>NTILE</code>, <code>LAG</code>, <code>LEAD</code>, running totals and <code>EXISTS</code>.</li>
+          </ol>
+        </div>
+        <div>
+          <div class="kicker">Limitations</div>
+          <h2 class="section-title" style="font-size: 1.75rem;">Scope and caveats</h2>
+          <ul class="case-bullets">
+            <li><strong>Synthetic data:</strong> Patterns reflect Synthea's disease and cost models, not a real insurance market. Drug prices are not real US prices.</li>
+            <li><strong>Missing reasons:</strong> 70.8% of prescription cost has no recorded condition, so condition-level drug findings cover only part of spend.</li>
+            <li><strong>10-year window:</strong> Synthea keeps detailed history for about the last 10 years, so the analysis starts in 2017.</li>
+            <li><strong>Association, not cause:</strong> The chronic disease cost uplift does not control for age.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="kicker">Project Files</div>
+        <h2 class="section-title" style="font-size: 1.75rem;">Inspect the SQL</h2>
+        <div class="case-actions">
+          <a class="btn btn-primary" href="healthcare-costs-sql/sql/03_analysis.sql">Analysis queries ↗</a>
+          <a class="btn btn-secondary" href="healthcare-costs-sql/sql/02_data_quality.sql">Data quality checks ↗</a>
+          <a class="btn btn-secondary" href="index.html#work">Back to Portfolio</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>© 2026 Okitor Ifeanyichukwu O'Brian</div>
+      <div>Abuja, Nigeria · <a href="cv.html" style="text-decoration: underline;">Printable CV</a></div>
+    </div>
+  </footer>
+
+  <!-- Lightbox Modal -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lightboxTitle">
+    <div class="lightbox-inner">
+      <div class="lightbox-top">
+        <strong id="lightboxTitle"></strong>
+        <button class="btn btn-secondary btn-sm" id="lightboxClose" type="button">Close</button>
+      </div>
+      <img id="lightboxImg" src="" alt="">
+      <p class="lightbox-desc" id="lightboxDesc"></p>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

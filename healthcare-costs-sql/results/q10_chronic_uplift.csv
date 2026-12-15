@@ -1,0 +1,5 @@
+condition,has_condition,patients,avg_cost_10yr
+Diabetes,0,965,129170.0
+Diabetes,1,73,186798.0
+Hypertension,0,848,123442.0
+Hypertension,1,190,176875.0

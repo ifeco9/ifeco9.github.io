@@ -1,0 +1,4 @@
+metric,value
+train_adj_r2,0.85
+holdout_r2,0.889
+holdout_mae,2479.867

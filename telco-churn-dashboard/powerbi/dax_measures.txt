@@ -1,0 +1,14 @@
+// Create these in a "Measures" table (Home > Enter Data > name it _Measures).
+Customers        = COUNTROWS ( Telco )
+Churned          = CALCULATE ( [Customers], Telco[Churn] = "Yes" )
+Churn Rate       = DIVIDE ( [Churned], [Customers] )                          // format as %
+MRR              = SUM ( Telco[MonthlyCharges] )                                // format as $
+MRR Lost         = CALCULATE ( [MRR], Telco[Churn] = "Yes" )
+% MRR Lost       = DIVIDE ( [MRR Lost], [MRR] )
+Avg Bill Churned = CALCULATE ( AVERAGE ( Telco[MonthlyCharges] ), Telco[Churn] = "Yes" )
+Avg Bill Stayed  = CALCULATE ( AVERAGE ( Telco[MonthlyCharges] ), Telco[Churn] = "No" )
+// Share of all churners that sits in the current slice (ignores slicers on the visual's own field)
+Share of Churn   = DIVIDE ( [Churned], CALCULATE ( [Churned], ALLSELECTED ( Telco ) ) )
+
+// Expected checks after you build it (from the Excel workbook):
+// Customers 7,043 | Churned 1,869 | Churn Rate 26.5% | MRR $456,117 | MRR Lost $139,131 | % MRR Lost 30.5%

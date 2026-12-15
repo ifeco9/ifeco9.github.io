@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Insurance Cost Drivers | Okitor Ifeanyichukwu O'Brian</title>
+  <meta name="claude:search" content="A case study page using Python statistics and regression to explain what drives medical insurance charges. It shows findings, three charts, method and limitations.">
+  <meta name="description" content="Python statistics and regression case study: what drives annual medical insurance charges for 1,337 people.">
+  <link rel="icon" type="image/jpeg" href="assets/okitor-portrait.jpg">
+  <link rel="apple-touch-icon" href="assets/okitor-portrait.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="index.html#top" class="brand">
+        <div class="brand-avatar">
+          <img src="assets/okitor-portrait.jpg" alt="Okitor Ifeanyichukwu O'Brian">
+        </div>
+        <div class="brand-text">
+          Okitor Ifeanyichukwu O'Brian
+          <span>Data &amp; Business Analyst · Abuja</span>
+        </div>
+      </a>
+
+      <nav class="nav-links" id="navLinks" aria-label="Primary navigation">
+        <a href="index.html#work">Case Studies</a>
+        <a href="index.html#approach">Approach</a>
+        <a href="index.html#credentials">Skills &amp; Education</a>
+        <a href="cv.html">CV</a>
+        <a href="index.html#contact">Contact</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a class="btn btn-secondary btn-sm" href="Okitor_Ifeanyichukwu_OBrian_CV.pdf" download>Download CV</a>
+        <button class="menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="navLinks">Menu</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" style="padding-bottom: 3rem;">
+      <div class="container">
+        <div style="margin-bottom: 1.25rem;"><a class="btn btn-secondary btn-sm" href="index.html#work">← Back to Case Studies</a></div>
+        <div class="kicker">Simulated Teaching Data · Python · Statistics &amp; Regression</div>
+        <h1 style="max-width: 24ch;">What Drives Medical Insurance Costs?</h1>
+        <p class="hero-lead" style="margin-bottom: 1rem;">
+          Hypothesis tests and multiple regression on 1,337 people show that smoking combined with obesity, not either alone, is the biggest driver of annual medical charges.
+        </p>
+        <div class="tag-list" aria-label="Project tools and tags">
+          <span class="tag-pill">Python</span><span class="tag-pill">pandas</span><span class="tag-pill">statsmodels</span>
+          <span class="tag-pill">SciPy</span><span class="tag-pill">Regression</span><span class="tag-pill">Hypothesis testing</span>
+        </div>
+        <div class="case-actions" style="margin-bottom: 2.25rem;">
+          <a class="btn btn-primary" href="insurance-cost-drivers/notebook/insurance_cost_drivers.ipynb">View Notebook ↗</a>
+          <a class="btn btn-secondary" href="insurance-cost-drivers/README.md">Project README ↗</a>
+        </div>
+        <div class="hero-metrics">
+          <div><strong>+$19,855</strong><span>Extra yearly cost when smoking and obesity combine</span></div>
+          <div><strong>0.75 → 0.86</strong><span>Adjusted R² after adding the interaction term</span></div>
+          <div><strong>0.89</strong><span>R² on unseen hold-out data (MAE $2,480)</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-surface">
+      <div class="container numbers-grid">
+        <div>
+          <div class="kicker">Business Question</div>
+          <h2 class="section-title">Which traits raise costs, and by how much?</h2>
+          <p style="color: var(--ink-muted); margin: 0 0 1.25rem;">
+            An insurer's pricing team wants to know <strong>which customer traits drive annual medical charges, how large each effect is, and whether the evidence is strong enough to act on.</strong>
+          </p>
+          <div class="callout-box">
+            <strong>Recommendation:</strong> Target smoking cessation and weight management at obese smokers first (11% of members, highest cost). Price on smoking where the law allows. Collect diagnosis data, since the model's biggest misses are high-cost non-smokers.
+          </div>
+        </div>
+        <div>
+          <div class="kicker">Headline Findings</div>
+          <ol class="case-bullets" style="padding-left: 1.25rem;">
+            <li><strong>Smokers cost 3.8x more.</strong> $32,050 against $8,441 a year (Welch t = 32.7, p &lt; 0.001).</li>
+            <li><strong>Obesity alone barely matters.</strong> Among non-smokers, obese people average $8,856 against $7,977. In the model, obesity alone adds about $204 (p = 0.47).</li>
+            <li><strong>Together, they compound.</strong> Obese smokers average $41,558. The interaction adds $19,855 a year (95% CI $18,653 to $21,056) on top of smoking's $13,360.</li>
+            <li><strong>Age and children add steadily.</strong> $265 per year of age and $524 per child, holding other traits fixed.</li>
+            <li><strong>Sex and region matter little.</strong> No significant unadjusted differences (p = 0.69 and 0.20).</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="kicker">Charts</div>
+        <h2 class="section-title">Three takeaways</h2>
+        <p class="section-lead">All charts come from the executed notebook. Click any chart to enlarge.</p>
+        <div class="screenshot-grid">
+          <figure class="figure-card" style="margin: 0;">
+            <button class="figure-btn" type="button" data-lightbox-src="assets/insurance-costs/01_bmi_smoker_scatter.png" data-lightbox-title="Obese smokers form their own high-cost group" data-lightbox-desc="Annual charges by BMI, coloured by smoking status.">
+              <img src="assets/insurance-costs/01_bmi_smoker_scatter.png" alt="Scatter plot of charges by BMI, with smokers above BMI 30 forming a high-cost cluster">
+            </button>
+            <figcaption class="figure-caption"><span><strong>Fig 1:</strong> BMI only matters for smokers.</span><span>Enlarge</span></figcaption>
+          </figure>
+          <figure class="figure-card" style="margin: 0;">
+            <button class="figure-btn" type="button" data-lightbox-src="assets/insurance-costs/02_smoker_obese_means.png" data-lightbox-title="Obese smokers average $41.6k a year, about 5x non-smokers" data-lightbox-desc="Mean annual charges by smoking status and obesity.">
+              <img src="assets/insurance-costs/02_smoker_obese_means.png" alt="Bar chart of mean charges for four smoker and obesity groups">
+            </button>
+            <figcaption class="figure-caption"><span><strong>Fig 2:</strong> The interaction in one chart.</span><span>Enlarge</span></figcaption>
+          </figure>
+          <figure class="figure-card" style="margin: 0;">
+            <button class="figure-btn" type="button" data-lightbox-src="assets/insurance-costs/03_predicted_vs_actual.png" data-lightbox-title="The model explains 89% of cost variation on unseen data" data-lightbox-desc="Predicted vs actual charges for the 25% hold-out set.">
+              <img src="assets/insurance-costs/03_predicted_vs_actual.png" alt="Scatter of predicted vs actual charges close to the diagonal">
+            </button>
+            <figcaption class="figure-caption"><span><strong>Fig 3:</strong> Hold-out test of the final model.</span><span>Enlarge</span></figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-surface">
+      <div class="container two-col-list">
+        <div>
+          <div class="kicker">Method</div>
+          <h2 class="section-title" style="font-size: 1.75rem;">How the analysis works</h2>
+          <ol class="case-bullets" style="padding-left: 1.25rem;">
+            <li><strong>Quality check:</strong> No missing values. Removed 1 exact duplicate row (1,338 → 1,337).</li>
+            <li><strong>Describe:</strong> Charges are right-skewed (mean $13,279, median $9,386).</li>
+            <li><strong>Test:</strong> Welch's t-test for smokers, Kruskal-Wallis for region, Mann-Whitney for sex.</li>
+            <li><strong>Model:</strong> OLS regression with all traits (adj R² 0.749), then with a smoker × obese interaction (adj R² 0.862).</li>
+            <li><strong>Validate:</strong> 75/25 train/test split. Hold-out R² 0.889, MAE $2,480. Then checked where the model fails.</li>
+          </ol>
+        </div>
+        <div>
+          <div class="kicker">Limitations</div>
+          <h2 class="section-title" style="font-size: 1.75rem;">Scope and caveats</h2>
+          <ul class="case-bullets">
+            <li><strong>Simulated data:</strong> A public teaching dataset, so effects are cleaner than real claims.</li>
+            <li><strong>Association, not cause:</strong> Observational data. A cessation pilot with a control group would test causation.</li>
+            <li><strong>Missing drivers:</strong> 16 of the 21 largest under-predictions are non-smokers, which points to unrecorded conditions.</li>
+            <li><strong>Regulation:</strong> Some markets restrict pricing by health status (for example, the US ACA allows tobacco but not BMI).</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="kicker">Project Files</div>
+        <h2 class="section-title" style="font-size: 1.75rem;">Inspect the code</h2>
+        <div class="case-actions">
+          <a class="btn btn-primary" href="insurance-cost-drivers/notebook/insurance_cost_drivers.ipynb">Notebook (.ipynb) ↗</a>
+          <a class="btn btn-secondary" href="insurance-cost-drivers/results/model_b_coefficients.csv">Model coefficients ↗</a>
+          <a class="btn btn-secondary" href="index.html#work">Back to Portfolio</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>© 2026 Okitor Ifeanyichukwu O'Brian</div>
+      <div>Abuja, Nigeria · <a href="cv.html" style="text-decoration: underline;">Printable CV</a></div>
+    </div>
+  </footer>
+
+  <!-- Lightbox Modal -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lightboxTitle">
+    <div class="lightbox-inner">
+      <div class="lightbox-top">
+        <strong id="lightboxTitle"></strong>
+        <button class="btn btn-secondary btn-sm" id="lightboxClose" type="button">Close</button>
+      </div>
+      <img id="lightboxImg" src="" alt="">
+      <p class="lightbox-desc" id="lightboxDesc"></p>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,5 @@
+patient_group,patients,cost,pct_of_cost,avg_cost_per_patient
+Top 5%,52,33679523.0,24.4,647683.0
+Next 15%,156,51321995.0,37.1,328987.0
+Next 30%,312,37561406.0,27.2,120389.0
+Bottom 50%,518,15722053.0,11.4,30351.0

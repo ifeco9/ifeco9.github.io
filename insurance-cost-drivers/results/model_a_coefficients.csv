@@ -1,0 +1,10 @@
+,coef,p
+Intercept,-11936.558,0.0
+C(sex)[T.male],-129.481,0.698
+C(smoker)[T.yes],23847.329,0.0
+C(region)[T.northwest],-349.227,0.464
+C(region)[T.southeast],-1035.266,0.031
+C(region)[T.southwest],-960.081,0.045
+age,256.765,0.0
+bmi,339.25,0.0
+children,474.82,0.001

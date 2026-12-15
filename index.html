@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Okitor Ifeanyichukwu O'Brian — Data &amp; Business Analyst</title>
+  <meta name="claude:search" content="A data analyst portfolio website with case studies in SQL, Excel, Power BI and Python, including healthcare cost, customer churn, insurance cost and FDA drug recall analyses. Visitors browse projects, enlarge charts, read the analytical approach, and find contact details and a one-page CV.">
   <meta name="description" content="Portfolio of Okitor Ifeanyichukwu O'Brian — Pharmacy (D.Pharm) student and Data & Business Analyst using Excel, Power BI, SQL, and Python.">
   <link rel="icon" type="image/jpeg" href="assets/okitor-portrait.jpg">
   <link rel="apple-touch-icon" href="assets/okitor-portrait.jpg">
@@ -178,6 +179,156 @@
                   <span>Fig 2. Power BI Desktop: Classification Speed</span>
                   <span>Click to enlarge</span>
                 </figcaption>
+              </figure>
+            </div>
+          </div>
+        </article>
+
+        <!-- Case: Healthcare Costs SQL (Synthetic Data) -->
+        <article class="case-item">
+          <div class="case-header">
+            <div>
+              <div class="case-type">Portfolio Project · Synthetic EHR Data (Synthea) · SQL, CTEs &amp; Window Functions</div>
+              <h3>Healthcare Costs in SQL: Who Pays, and What Drives the Bill?</h3>
+            </div>
+            <div style="display: flex; flex-wrap: wrap; gap: 0.5rem;">
+              <a class="btn btn-primary btn-sm" href="healthcare-costs-sql.html">Read Case Study</a>
+              <a class="btn btn-secondary btn-sm" href="healthcare-costs-sql/sql/03_analysis.sql">View SQL ↗</a>
+            </div>
+          </div>
+
+          <div class="case-body">
+            <div>
+              <div class="case-summary-block">
+                <h4>Business Question</h4>
+                <p>A health plan finance team wants to know where the money goes, how much the insurer pays versus the patient, and which patients and payers carry the most cost risk.</p>
+              </div>
+              <div class="case-summary-block">
+                <h4>Method</h4>
+                <p>Modelled 7 tables of synthetic patient records in SQLite (45,363 encounters, 32,697 prescriptions, 2017 to 2026), ran 5 data quality checks, corrected a $136.7M simulation error in a cleaned view, and answered 12 business questions with CTEs and window functions (RANK, NTILE, LAG, LEAD).</p>
+              </div>
+              <div class="case-summary-block">
+                <h4>Findings &amp; Recommendation</h4>
+              </div>
+              <ul class="case-bullets">
+                <li><strong>Coverage gap:</strong> insurers paid 72.1% of visit costs but only 14.4% of prescription costs; four commercial payers covered under 10% of drug spend.</li>
+                <li><strong>Concentration:</strong> the costliest 5% of patients (52) generated 24.4% of spend, and the top 20% generated 61.5%.</li>
+                <li><strong>Recommendation:</strong> review drug formularies at the four low-coverage payers first, put case management on the top 5%, and track 30-day readmissions against a 13.9% baseline.</li>
+              </ul>
+            </div>
+
+            <div class="figure-stack">
+              <figure class="figure-card" style="margin: 0;">
+                <button class="figure-btn" type="button" data-lightbox-src="assets/healthcare-costs/01_coverage_gap.png" data-lightbox-title="Insurers pay 72% of visit costs but 14% of drug costs" data-lightbox-desc="Share of billed cost paid by the insurer, all payers combined. Synthetic Synthea data, 2017 to Dec 2026.">
+                  <img src="assets/healthcare-costs/01_coverage_gap.png" alt="Bar chart: insurers covered 72% of visit costs and 14% of prescription costs">
+                </button>
+                <figcaption class="figure-caption">
+                  <span>Fig 1. The coverage gap</span>
+                  <span>Click to enlarge</span>
+                </figcaption>
+              </figure>
+
+              <figure class="figure-card" style="margin: 0;">
+                <button class="figure-btn" type="button" data-lightbox-src="assets/healthcare-costs/03_cost_concentration.png" data-lightbox-title="The costliest 20% of patients account for 61% of spend" data-lightbox-desc="Patients ranked by cost with the NTILE window function. Synthetic Synthea data.">
+                  <img src="assets/healthcare-costs/03_cost_concentration.png" alt="Paired bars comparing share of patients with share of cost">
+                </button>
+                <figcaption class="figure-caption">
+                  <span>Fig 2. Cost concentration</span>
+                  <span>Click to enlarge</span>
+                </figcaption>
+              </figure>
+            </div>
+          </div>
+        </article>
+
+        <!-- Case: Telco Churn Excel + Power BI (Sample Data) -->
+        <article class="case-item">
+          <div class="case-header">
+            <div>
+              <div class="case-type">Portfolio Project · IBM Sample Dataset · Excel, Power Query, Power BI &amp; DAX</div>
+              <h3>Customer Churn KPI Dashboard: Who Leaves, and What Does It Cost?</h3>
+            </div>
+            <div style="display: flex; flex-wrap: wrap; gap: 0.5rem;">
+              <a class="btn btn-primary btn-sm" href="telco-churn-dashboard.html">Read Case Study</a>
+              <a class="btn btn-secondary btn-sm" href="telco-churn-live.html">Live Dashboard</a>
+              <a class="btn btn-secondary btn-sm" href="telco-churn-dashboard/excel/Telco_Churn_KPI_Dashboard.xlsx" download>Excel Workbook</a>
+            </div>
+          </div>
+          <div class="case-body">
+            <div>
+              <div class="case-summary-block">
+                <h4>Business Question</h4>
+                <p>A quarter of a telecom company's customers left in one quarter. Which customers leave, how much monthly revenue does that cost, and where should retention start?</p>
+              </div>
+              <div class="case-summary-block">
+                <h4>Method</h4>
+                <p>Cleaned 7,043 customer records, built an Excel KPI dashboard on 161 live COUNTIFS, SUMIFS and AVERAGEIFS formulas (verified against pandas), and rebuilt the cleaning and KPIs in Power Query and DAX for Power BI.</p>
+              </div>
+              <div class="case-summary-block"><h4>Findings &amp; Recommendation</h4></div>
+              <ul class="case-bullets">
+                <li><strong>Revenue impact:</strong> 26.5% of customers churned, taking $139,131 (30.5%) of monthly revenue, because churners paid more on average.</li>
+                <li><strong>Hotspot:</strong> month-to-month customers in their first year churn at 51.4% and account for 49% of lost monthly revenue.</li>
+                <li><strong>Recommendation:</strong> a tested first-year onboarding and contract-upgrade offer, where every 10-point churn reduction keeps about $11,600 a month, plus autopay nudges for electronic check payers.</li>
+              </ul>
+            </div>
+            <div class="figure-stack">
+              <figure class="figure-card" style="margin: 0;">
+                <button class="figure-btn" type="button" data-lightbox-src="assets/telco-churn/00_excel_dashboard_preview.png" data-lightbox-title="Excel churn dashboard" data-lightbox-desc="KPI cards, contract x tenure heatmap and churn charts, all live formulas.">
+                  <img src="assets/telco-churn/00_excel_dashboard_preview.png" alt="Excel churn dashboard with KPI cards, heatmap and bar charts">
+                </button>
+                <figcaption class="figure-caption"><span>Fig 1. Excel KPI dashboard</span><span>Click to enlarge</span></figcaption>
+              </figure>
+              <figure class="figure-card" style="margin: 0;">
+                <button class="figure-btn" type="button" data-lightbox-src="assets/telco-churn/02_contract_tenure_heatmap.png" data-lightbox-title="New month-to-month customers churn at 51%" data-lightbox-desc="Churn rate by contract and tenure band.">
+                  <img src="assets/telco-churn/02_contract_tenure_heatmap.png" alt="Heatmap of churn rate by contract and tenure">
+                </button>
+                <figcaption class="figure-caption"><span>Fig 2. Contract by tenure heatmap</span><span>Click to enlarge</span></figcaption>
+              </figure>
+            </div>
+          </div>
+        </article>
+
+        <!-- Case: Insurance Cost Drivers (Python stats) -->
+        <article class="case-item">
+          <div class="case-header">
+            <div>
+              <div class="case-type">Portfolio Project · Simulated Teaching Dataset · Python, statsmodels &amp; SciPy</div>
+              <h3>What Drives Medical Insurance Costs?</h3>
+            </div>
+            <div style="display: flex; flex-wrap: wrap; gap: 0.5rem;">
+              <a class="btn btn-primary btn-sm" href="insurance-cost-drivers.html">Read Case Study</a>
+              <a class="btn btn-secondary btn-sm" href="insurance-cost-drivers/notebook/insurance_cost_drivers.ipynb">View Notebook ↗</a>
+            </div>
+          </div>
+          <div class="case-body">
+            <div>
+              <div class="case-summary-block">
+                <h4>Business Question</h4>
+                <p>An insurer's pricing team wants to know which customer traits raise annual medical charges, by how much, and whether the evidence is strong enough to act on.</p>
+              </div>
+              <div class="case-summary-block">
+                <h4>Method</h4>
+                <p>Checked and de-duplicated 1,337 records, ran hypothesis tests (Welch t, Kruskal-Wallis, Mann-Whitney), fitted OLS regressions with a smoker × obesity interaction, and validated on a 25% hold-out set.</p>
+              </div>
+              <div class="case-summary-block"><h4>Findings &amp; Recommendation</h4></div>
+              <ul class="case-bullets">
+                <li><strong>Compounding risk:</strong> obesity alone adds about $204 a year (not significant), but combined with smoking it adds a further $19,855. Obese smokers average $41,558.</li>
+                <li><strong>Model quality:</strong> the interaction lifted adjusted R² from 0.749 to 0.862. Hold-out R² is 0.889, with a mean absolute error of $2,480.</li>
+                <li><strong>Recommendation:</strong> target cessation and weight programmes at obese smokers first, and collect diagnosis data to explain the high-cost non-smokers the model misses.</li>
+              </ul>
+            </div>
+            <div class="figure-stack">
+              <figure class="figure-card" style="margin: 0;">
+                <button class="figure-btn" type="button" data-lightbox-src="assets/insurance-costs/01_bmi_smoker_scatter.png" data-lightbox-title="Obese smokers form their own high-cost group" data-lightbox-desc="Annual charges by BMI, coloured by smoking status.">
+                  <img src="assets/insurance-costs/01_bmi_smoker_scatter.png" alt="Scatter of charges by BMI and smoking status">
+                </button>
+                <figcaption class="figure-caption"><span>Fig 1. BMI only matters for smokers</span><span>Click to enlarge</span></figcaption>
+              </figure>
+              <figure class="figure-card" style="margin: 0;">
+                <button class="figure-btn" type="button" data-lightbox-src="assets/insurance-costs/03_predicted_vs_actual.png" data-lightbox-title="Model explains 89% of variation on unseen data" data-lightbox-desc="Predicted vs actual charges on the hold-out set.">
+                  <img src="assets/insurance-costs/03_predicted_vs_actual.png" alt="Predicted vs actual scatter">
+                </button>
+                <figcaption class="figure-caption"><span>Fig 2. Hold-out validation</span><span>Click to enlarge</span></figcaption>
               </figure>
             </div>
           </div>
